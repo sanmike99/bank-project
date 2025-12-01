@@ -1,4 +1,4 @@
-package com.project.bank.application.usecases.ports;
+package com.project.bank.application.usecaseports;
 
 import java.util.concurrent.CompletableFuture;
 
