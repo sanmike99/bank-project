@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin123
+      MONGO_INITDB_DATABASE: mydb
+    volumes:
+      - mongodb_database:/data/db:Z
+      - ./tools/mongo-init:/docker-entrypoint-initdb.d:Z
+    networks:
+      - mongo-net
+    healthcheck:
+      test: [ "CMD", "mongosh", "--eval", "db.runCommand({ ping: 1 })" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+networks:
+  mongo-net:
+    driver: bridge
+
+volumes:
+  mongodb_database:
+    name: mongodb_database
