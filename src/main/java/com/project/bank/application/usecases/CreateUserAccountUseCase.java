@@ -22,6 +22,8 @@ public class CreateUserAccountUseCase implements
 	public CompletableFuture<CreateUserAccountUseCaseOutput> execute(final CreateUserAccountUseCaseInput input) {
 
 		UserAccountBo userAccountBo = ApplicationConverters.to().UserAccountBoFrom(input);
+		userAccountBo.validate().throwExceptions();
+
 		final UserAccountBo createdUserAccountBo = userAccountPort.createUserAccount(userAccountBo);
 		return CompletableFuture.completedFuture(
 			ApplicationConverters.to().CreateUserAccountUseCaseOutputFrom(createdUserAccountBo)
