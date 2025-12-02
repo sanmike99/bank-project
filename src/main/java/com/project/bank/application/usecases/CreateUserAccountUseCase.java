@@ -3,14 +3,14 @@ package com.project.bank.application.usecases;
 import com.project.bank.application.usecaseports.UseCase;
 import com.project.bank.application.usecaseports.UseCaseInput;
 import com.project.bank.application.usecaseports.UseCaseOutput;
-import com.project.bank.application.usecases.UserAccountUseCase.GetUserAccountUseCaseInput;
-import com.project.bank.application.usecases.UserAccountUseCase.GetUserAccountUseCaseOutput;
+import com.project.bank.application.usecases.CreateUserAccountUseCase.GetUserAccountUseCaseInput;
+import com.project.bank.application.usecases.CreateUserAccountUseCase.GetUserAccountUseCaseOutput;
 import com.project.bank.domain.serviceports.UserAccountPort;
 import java.util.concurrent.CompletableFuture;
 import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
-public class UserAccountUseCase implements UseCase<GetUserAccountUseCaseInput, GetUserAccountUseCaseOutput> {
+public class CreateUserAccountUseCase implements UseCase<GetUserAccountUseCaseInput, GetUserAccountUseCaseOutput> {
 
 	private final UserAccountPort userAccountPort;
 
