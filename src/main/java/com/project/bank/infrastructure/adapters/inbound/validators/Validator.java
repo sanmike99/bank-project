@@ -4,7 +4,6 @@ import com.project.bank.domain.rules.Rule;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.stream.Stream;
 
 public class Validator<T> {
 
@@ -41,13 +40,6 @@ public class Validator<T> {
 
 	public Validator<T> withRules(List<Rule<T>> dtoRules) {
 
-		Integer[] empIds = {1, 2, 3, 4};
-
-		List<Integer> employees = Stream.of(empIds)
-			.filter(i -> i > 0)
-			.toList();
-
-		System.out.println(employees);
 		this.rules.addAll(dtoRules);
 		return this;
 	}

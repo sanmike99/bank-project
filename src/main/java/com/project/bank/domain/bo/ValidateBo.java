@@ -13,6 +13,7 @@ public abstract class ValidateBo<T extends ValidateBo<T>> {
 
 	public abstract List<Rule<T>> generateValidationRules();
 
+	@SuppressWarnings("unchecked")
 	public T validate() {
 
 		T self = (T) this;

@@ -20,7 +20,7 @@ public class MandatoryValidationRules {
 				.withName(USER_ACCOUNT_BALANCE_NOT_NULL_RULE)
 				.withAction(user ->
 					{
-						if (Objects.isNull(user.getAddress())) {
+						if (Objects.isNull(user.getBalance())) {
 							return Optional.of(new RuntimeException(USER_ACCOUNT_BALANCE_NOT_NULL_RULE));
 						}
 						return Optional.empty();

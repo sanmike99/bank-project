@@ -14,5 +14,6 @@ public class Rule<T> {
 	private String name;
 	@NonNull
 	Function<T, Optional<Exception>> action;
-	private Predicate<T> precondition;
+	@Builder.Default
+	private Predicate<T> precondition = request -> true;
 }

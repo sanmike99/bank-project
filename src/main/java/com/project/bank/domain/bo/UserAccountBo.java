@@ -30,7 +30,7 @@ public class UserAccountBo extends ValidateBo<UserAccountBo> {
 				.withName("VR002")
 				.withPrecondition(user -> Objects.nonNull(user.getBalance()))
 				.withAction(user -> {
-					if (user.getBalance() > 0) {
+					if (user.getBalance() < 0) {
 						return Optional.of(new RuntimeException("Balance can´t be negative"));
 					}
 					return Optional.empty();
