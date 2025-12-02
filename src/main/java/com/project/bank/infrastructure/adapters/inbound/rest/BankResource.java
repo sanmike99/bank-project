@@ -3,6 +3,8 @@ package com.project.bank.infrastructure.adapters.inbound.rest;
 import com.project.bank.application.usecases.CreateUserAccountUseCase;
 import com.project.bank.application.usecases.CreateUserAccountUseCase.GetUserAccountUseCaseInput;
 import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto;
+import com.project.bank.infrastructure.adapters.inbound.validators.MandatoryValidationRules;
+import com.project.bank.infrastructure.adapters.inbound.validators.Validator;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -23,6 +25,10 @@ public class BankResource {
 
 	@PostMapping()
 	public ResponseEntity<UserAccountDto> createUserAccount(@Valid @RequestBody UserAccountDto newUserAccountDto) {
+
+		Validator.of(newUserAccountDto)
+			.withRules(MandatoryValidationRules.getUserAccountDtoMandatoryRules())
+			.validate().throwExceptions();
 
 		createUserAccountUseCase.execute(new GetUserAccountUseCaseInput());
 		return ResponseEntity.ok().body(UserAccountDto.builder().build());
