@@ -16,5 +16,15 @@ public class RestUserAccountAdapter implements UserAccountPort {
 	@Override
 	public UserAccountBo createUserAccount(UserAccountBo newUserAccountBo) {
 
+		this.userAccountRepository.findById(newUserAccountBo.getId())
+			.ifPresent(user -> {
+				throw new RuntimeException("UserAccount already exists");
+			});
+
+		return PersistenceConverters.to().UserAccountBoFrom(
+			userAccountRepository.save(
+				PersistenceConverters.to().UserAccountEntityFrom(newUserAccountBo)
+			)
+		);
 	}
 }
