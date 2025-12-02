@@ -1,11 +1,13 @@
 package com.project.bank.infrastructure.adapters.inbound.rest;
 
 import com.project.bank.application.usecases.CreateUserAccountUseCase;
-import com.project.bank.application.usecases.CreateUserAccountUseCase.GetUserAccountUseCaseInput;
+import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseInput;
+import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseOutput;
 import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto;
 import com.project.bank.infrastructure.adapters.inbound.validators.MandatoryValidationRules;
 import com.project.bank.infrastructure.adapters.inbound.validators.Validator;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -30,7 +32,9 @@ public class BankResource {
 			.withRules(MandatoryValidationRules.getUserAccountDtoMandatoryRules())
 			.validate().throwExceptions();
 
-		createUserAccountUseCase.execute(new GetUserAccountUseCaseInput());
-		return ResponseEntity.ok().body(UserAccountDto.builder().build());
+		CreateUserAccountUseCaseInput input = DtoConverters.to().CreateUserAccountUseCaseInputFrom(newUserAccountDto);
+		CreateUserAccountUseCaseOutput output = createUserAccountUseCase.execute(input).join();
+		return ResponseEntity.status(HttpStatus.CREATED)
+			.body(DtoConverters.to().UserAccountDtoFrom(output));
 	}
 }
