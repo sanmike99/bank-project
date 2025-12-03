@@ -21,13 +21,14 @@ public class DtoConverters {
 			.withDni(userAccountDto.getDni())
 			.withUsername(userAccountDto.getUsername())
 			.withPassword(userAccountDto.getPassword())
-			.withHolderName(userAccountDto.getHolderName())
-			.withIban(userAccountDto.getIban())
-			.withBalance(userAccountDto.getBalance())
 			.withEmail(userAccountDto.getEmail())
 			.withPhone(userAccountDto.getPhone())
 			.withAddress(userAccountDto.getAddress())
 			.withCountry(userAccountDto.getCountry())
+			.withIban(userAccountDto.getIban())
+			.withHolderName(userAccountDto.getHolderName())
+			.withBalance(userAccountDto.getBalance())
+			.withCurrency(userAccountDto.getCurrency())
 			.build();
 	}
 
@@ -37,13 +38,14 @@ public class DtoConverters {
 			.withDni(output.dni())
 			.withUsername(output.username())
 			.withPassword(output.password())
-			.withHolderName(output.holderName())
-			.withIban(output.iban())
-			.withBalance(output.balance())
 			.withEmail(output.email())
 			.withPhone(output.phone())
 			.withAddress(output.address())
 			.withCountry(output.country())
+			.withIban(output.iban())
+			.withHolderName(output.holderName())
+			.withBalance(output.balance())
+			.withCurrency(output.currency())
 			.build();
 	}
 }

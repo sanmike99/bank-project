@@ -14,12 +14,12 @@ public class UserAccountDto {
 	private String dni;
 	private String username;
 	private String password;
-	private String holderName;
-	private String iban;
-	private Integer balance;
 	private String email;
 	private String phone;
 	private String address;
 	private String country;
-
+	private String iban;
+	private String holderName;
+	private Integer balance;
+	private String currency;
 }
