@@ -2,7 +2,7 @@ package com.project.bank.domain.serviceports;
 
 import com.project.bank.domain.bo.AccountBo;
 
-public interface UserAccountPort {
+public interface AccountServicePort {
 
-	AccountBo createUserAccount(AccountBo newAccountBo);
+	AccountBo createAccount(AccountBo newAccountBo);
 }
