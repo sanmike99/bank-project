@@ -4,6 +4,7 @@ import com.project.bank.application.usecases.CreateUserAccountUseCase;
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseInput;
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseOutput;
 import com.project.bank.infrastructure.adapters.inbound.api.BankResourceApi;
+import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionDto;
 import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto;
 import com.project.bank.infrastructure.adapters.inbound.validators.MandatoryValidationRules;
 import com.project.bank.infrastructure.adapters.inbound.validators.Validator;
@@ -41,5 +42,17 @@ public class BankResource implements BankResourceApi {
 		CreateUserAccountUseCaseInput input = DtoConverters.to().CreateUserAccountUseCaseInputFrom(newUserAccountDto);
 		CreateUserAccountUseCaseOutput output = createUserAccountUseCase.execute(input).join();
 		return DtoConverters.to().UserAccountDtoFrom(output);
+	}
+
+	@Override
+	@PostMapping(
+		path = "/transactions",
+		produces = {"application/json"},
+		consumes = {"application/json"})
+	@ResponseStatus(HttpStatus.CREATED)
+	public AccountTransactionDto createAccountTransaction(
+		@Valid @RequestBody final AccountTransactionDto newAccountTransactionDto) {
+
+		return null;
 	}
 }

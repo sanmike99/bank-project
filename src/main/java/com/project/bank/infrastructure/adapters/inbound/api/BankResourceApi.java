@@ -1,5 +1,6 @@
 package com.project.bank.infrastructure.adapters.inbound.api;
 
+import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionDto;
 import com.project.bank.infrastructure.adapters.inbound.dto.ErrorResponse;
 import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto;
 import io.swagger.v3.oas.annotations.Operation;
@@ -29,4 +30,24 @@ public interface BankResourceApi {
 		@Parameter(name = "newUserAccountDto",
 			description = "Receives the requested fields of a new **User Account**. This fields will be checked for "
 				+ "for existence, if mandatory, and validation rules before persisted.") UserAccountDto newUserAccountDto);
+
+	@Operation(
+		operationId = "createAccountTransaction",
+		summary = "Create a new Account Transaction with the data requested",
+		description = "This endpoint is used to create a new instance of **Account Transaction** from a set of "
+			+ "mandatory and optional fields, and also some validations of this fields. By now, fields such as "
+			+ "**UserId** and **Iban** must be not null. The field **Amount** must be not null and not negative.",
+		responses = {
+			@ApiResponse(responseCode = "201", description = "New **Account Transaction** created successfully.",
+				content = {
+					@Content(mediaType = "application/json", schema = @Schema(implementation = UserAccountDto.class))
+				})
+		}
+	)
+	AccountTransactionDto createAccountTransaction(
+		@Parameter(name = "newAccountTransactionDto",
+			description = "Receives the requested fields of a new **Account Transaction**. This fields will be "
+				+ "checked for for existence, if mandatory, and validation rules before persisted.")
+		AccountTransactionDto newAccountTransactionDto);
+
 }
