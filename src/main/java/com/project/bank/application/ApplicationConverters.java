@@ -2,7 +2,7 @@ package com.project.bank.application;
 
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseInput;
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseOutput;
-import com.project.bank.domain.bo.UserAccountBo;
+import com.project.bank.domain.bo.AccountBo;
 
 public class ApplicationConverters {
 
@@ -15,33 +15,23 @@ public class ApplicationConverters {
 		return SINGLETON_INSTANCE;
 	}
 
-	public UserAccountBo UserAccountBoFrom(CreateUserAccountUseCaseInput input) {
+	public AccountBo UserAccountBoFrom(CreateUserAccountUseCaseInput input) {
 
-		return UserAccountBo.builder()
-			.withId(input.username())
-			.withUsername(input.username())
-			.withPassword(input.password())
-			.withHolderName(input.holderName())
+		return AccountBo.builder()
 			.withIban(input.iban())
+			.withUsername(input.username())
+			.withHolderName(input.holderName())
 			.withBalance(input.balance())
-			.withEmail(input.email())
-			.withPhone(input.phone())
-			.withAddress(input.address())
-			.withCountry(input.country())
 			.build();
 	}
 
-	public CreateUserAccountUseCaseOutput CreateUserAccountUseCaseOutputFrom(UserAccountBo userAccountBo) {
+	public CreateUserAccountUseCaseOutput CreateUserAccountUseCaseOutputFrom(AccountBo accountBo) {
 
 		return CreateUserAccountUseCaseOutput.builder()
-			.withUsername(userAccountBo.getUsername())
-			.withPassword(userAccountBo.getPassword())
-			.withHolderName(userAccountBo.getHolderName())
-			.withIban(userAccountBo.getIban())
-			.withBalance(userAccountBo.getBalance())
-			.withEmail(userAccountBo.getEmail())
-			.withPhone(userAccountBo.getPhone())
-			.withAddress(userAccountBo.getAddress())
-			.withCountry(userAccountBo.getCountry()).build();
+			.withIban(accountBo.getIban())
+			.withUsername(accountBo.getUsername())
+			.withHolderName(accountBo.getHolderName())
+			.withBalance(accountBo.getBalance())
+			.build();
 	}
 }

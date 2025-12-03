@@ -1,8 +1,8 @@
 package com.project.bank.domain.serviceports;
 
-import com.project.bank.domain.bo.UserAccountBo;
+import com.project.bank.domain.bo.AccountBo;
 
 public interface UserAccountPort {
 
-	UserAccountBo createUserAccount(UserAccountBo newUserAccountBo);
+	AccountBo createUserAccount(AccountBo newAccountBo);
 }

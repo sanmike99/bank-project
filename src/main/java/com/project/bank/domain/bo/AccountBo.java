@@ -9,24 +9,20 @@ import lombok.Getter;
 
 @Getter
 @Builder(setterPrefix = "with")
-public class UserAccountBo extends ValidateBo<UserAccountBo> {
+public class AccountBo extends ValidateBo<AccountBo> {
 
-	private String id;
-	private String username;
-	private String password;
-	private String holderName;
 	private String iban;
+	private String dni;
+	private String username;
+	private String holderName;
 	private Integer balance;
-	private String email;
-	private String phone;
-	private String address;
-	private String country;
+	private String currency;
 
 	@Override
-	public List<Rule<UserAccountBo>> generateValidationRules() {
+	public List<Rule<AccountBo>> generateValidationRules() {
 
 		return List.of(
-			Rule.<UserAccountBo>builder()
+			Rule.<AccountBo>builder()
 				.withName("VR002")
 				.withPrecondition(user -> Objects.nonNull(user.getBalance()))
 				.withAction(user -> {

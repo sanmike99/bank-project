@@ -1,6 +1,6 @@
 package com.project.bank.infrastructure.adapters.outbound.persistence;
 
-import com.project.bank.domain.bo.UserAccountBo;
+import com.project.bank.domain.bo.AccountBo;
 import com.project.bank.infrastructure.adapters.outbound.persistence.entities.UserAccountEntity;
 
 public class PersistenceConverters {
@@ -14,35 +14,23 @@ public class PersistenceConverters {
 		return SINGLETON_INSTANCE;
 	}
 
-	public UserAccountEntity UserAccountEntityFrom(UserAccountBo userAccountBo) {
+	public UserAccountEntity UserAccountEntityFrom(AccountBo accountBo) {
 
 		return UserAccountEntity.builder()
-			.withId(userAccountBo.getId())
-			.withUsername(userAccountBo.getUsername())
-			.withPassword(userAccountBo.getPassword())
-			.withHolderName(userAccountBo.getHolderName())
-			.withIban(userAccountBo.getIban())
-			.withBalance(userAccountBo.getBalance())
-			.withEmail(userAccountBo.getEmail())
-			.withPhone(userAccountBo.getPhone())
-			.withAddress(userAccountBo.getAddress())
-			.withCountry(userAccountBo.getCountry())
+			.withIban(accountBo.getIban())
+			.withUsername(accountBo.getUsername())
+			.withHolderName(accountBo.getHolderName())
+			.withBalance(accountBo.getBalance())
 			.build();
 	}
 
-	public UserAccountBo UserAccountBoFrom(UserAccountEntity userAccountEntity) {
+	public AccountBo UserAccountBoFrom(UserAccountEntity userAccountEntity) {
 
-		return UserAccountBo.builder()
-			.withId(userAccountEntity.getId())
-			.withUsername(userAccountEntity.getUsername())
-			.withPassword(userAccountEntity.getPassword())
-			.withHolderName(userAccountEntity.getHolderName())
+		return AccountBo.builder()
 			.withIban(userAccountEntity.getIban())
+			.withUsername(userAccountEntity.getUsername())
+			.withHolderName(userAccountEntity.getHolderName())
 			.withBalance(userAccountEntity.getBalance())
-			.withEmail(userAccountEntity.getEmail())
-			.withPhone(userAccountEntity.getPhone())
-			.withAddress(userAccountEntity.getAddress())
-			.withCountry(userAccountEntity.getCountry())
 			.build();
 	}
 }

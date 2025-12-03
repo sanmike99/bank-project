@@ -1,6 +1,6 @@
 package com.project.bank.infrastructure.adapters.outbound.user.account;
 
-import com.project.bank.domain.bo.UserAccountBo;
+import com.project.bank.domain.bo.AccountBo;
 import com.project.bank.domain.serviceports.UserAccountPort;
 import com.project.bank.infrastructure.adapters.outbound.persistence.PersistenceConverters;
 import com.project.bank.infrastructure.adapters.outbound.persistence.repositories.UserAccountRepository;
@@ -14,16 +14,16 @@ public class RestUserAccountAdapter implements UserAccountPort {
 	private final UserAccountRepository userAccountRepository;
 
 	@Override
-	public UserAccountBo createUserAccount(UserAccountBo newUserAccountBo) {
+	public AccountBo createUserAccount(AccountBo newAccountBo) {
 
-		this.userAccountRepository.findById(newUserAccountBo.getId())
-			.ifPresent(user -> {
-				throw new RuntimeException("UserAccount already exists");
-			});
+//		this.userAccountRepository.findById(newAccountBo.getId())
+//			.ifPresent(user -> {
+//				throw new RuntimeException("UserAccount already exists");
+//			});
 
 		return PersistenceConverters.to().UserAccountBoFrom(
 			userAccountRepository.save(
-				PersistenceConverters.to().UserAccountEntityFrom(newUserAccountBo)
+				PersistenceConverters.to().UserAccountEntityFrom(newAccountBo)
 			)
 		);
 	}

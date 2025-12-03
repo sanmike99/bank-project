@@ -6,7 +6,7 @@ import com.project.bank.application.usecaseports.UseCaseInput;
 import com.project.bank.application.usecaseports.UseCaseOutput;
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseInput;
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseOutput;
-import com.project.bank.domain.bo.UserAccountBo;
+import com.project.bank.domain.bo.AccountBo;
 import com.project.bank.domain.serviceports.UserAccountPort;
 import java.util.concurrent.CompletableFuture;
 import lombok.AllArgsConstructor;
@@ -21,12 +21,12 @@ public class CreateUserAccountUseCase implements
 	@Override
 	public CompletableFuture<CreateUserAccountUseCaseOutput> execute(final CreateUserAccountUseCaseInput input) {
 
-		UserAccountBo userAccountBo = ApplicationConverters.to().UserAccountBoFrom(input);
-		userAccountBo.validate().throwExceptions();
+		AccountBo accountBo = ApplicationConverters.to().UserAccountBoFrom(input);
+		accountBo.validate().throwExceptions();
 
-		final UserAccountBo createdUserAccountBo = userAccountPort.createUserAccount(userAccountBo);
+		final AccountBo createdAccountBo = userAccountPort.createUserAccount(accountBo);
 		return CompletableFuture.completedFuture(
-			ApplicationConverters.to().CreateUserAccountUseCaseOutputFrom(createdUserAccountBo)
+			ApplicationConverters.to().CreateUserAccountUseCaseOutputFrom(createdAccountBo)
 		);
 	}
 
