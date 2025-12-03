@@ -11,6 +11,7 @@ import lombok.Data;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class UserAccountDto {
 
+	private String dni;
 	private String username;
 	private String password;
 	private String holderName;

@@ -18,6 +18,7 @@ public class DtoConverters {
 	public CreateUserAccountUseCaseInput CreateUserAccountUseCaseInputFrom(UserAccountDto userAccountDto) {
 
 		return CreateUserAccountUseCaseInput.builder()
+			.withDni(userAccountDto.getDni())
 			.withUsername(userAccountDto.getUsername())
 			.withPassword(userAccountDto.getPassword())
 			.withHolderName(userAccountDto.getHolderName())
@@ -33,6 +34,7 @@ public class DtoConverters {
 	public UserAccountDto UserAccountDtoFrom(CreateUserAccountUseCaseOutput output) {
 
 		return UserAccountDto.builder()
+			.withDni(output.dni())
 			.withUsername(output.username())
 			.withPassword(output.password())
 			.withHolderName(output.holderName())

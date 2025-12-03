@@ -32,6 +32,7 @@ public class CreateUserAccountUseCase implements
 
 	@Builder(setterPrefix = "with")
 	public record CreateUserAccountUseCaseInput(
+		String dni,
 		String username,
 		String password,
 		String holderName,
@@ -45,6 +46,7 @@ public class CreateUserAccountUseCase implements
 
 	@Builder(setterPrefix = "with")
 	public record CreateUserAccountUseCaseOutput(
+		String dni,
 		String username,
 		String password,
 		String holderName,
