@@ -7,11 +7,16 @@ import com.project.bank.infrastructure.adapters.inbound.api.BankResourceApi;
 import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto;
 import com.project.bank.infrastructure.adapters.inbound.validators.MandatoryValidationRules;
 import com.project.bank.infrastructure.adapters.inbound.validators.Validator;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+@RequestMapping("/v1/bank")
 public class BankResource implements BankResourceApi {
 
 	private final CreateUserAccountUseCase createUserAccountUseCase;
@@ -22,7 +27,12 @@ public class BankResource implements BankResourceApi {
 	}
 
 	@Override
-	public ResponseEntity<UserAccountDto> createUserAccount(final UserAccountDto newUserAccountDto) {
+	@PostMapping(
+		path = "/accounts",
+		produces = {"application/json"},
+		consumes = {"application/json"})
+	@ResponseStatus(HttpStatus.CREATED)
+	public UserAccountDto createUserAccount(@Valid @RequestBody final UserAccountDto newUserAccountDto) {
 
 		Validator.of(newUserAccountDto)
 			.withRules(MandatoryValidationRules.getUserAccountDtoMandatoryRules())
@@ -30,7 +40,6 @@ public class BankResource implements BankResourceApi {
 
 		CreateUserAccountUseCaseInput input = DtoConverters.to().CreateUserAccountUseCaseInputFrom(newUserAccountDto);
 		CreateUserAccountUseCaseOutput output = createUserAccountUseCase.execute(input).join();
-		return ResponseEntity.status(HttpStatus.CREATED)
-			.body(DtoConverters.to().UserAccountDtoFrom(output));
+		return DtoConverters.to().UserAccountDtoFrom(output);
 	}
 }

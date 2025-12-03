@@ -1,19 +1,13 @@
 package com.project.bank.infrastructure.adapters.inbound.api;
 
+import com.project.bank.infrastructure.adapters.inbound.dto.ErrorResponse;
 import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import jakarta.validation.Valid;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.ErrorResponse;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
 
-@RequestMapping("/v1/bank")
 public interface BankResourceApi {
 
 	@Operation(
@@ -31,12 +25,8 @@ public interface BankResourceApi {
 			}),
 		}
 	)
-	@PostMapping(
-		path = "/accounts",
-		produces = {"application/json"},
-		consumes = {"application/json"})
-	ResponseEntity<UserAccountDto> createUserAccount(
+	UserAccountDto createUserAccount(
 		@Parameter(name = "newUserAccountDto",
 			description = "Receives the requested fields of a new **User Account**. This fields will be checked for "
-				+ "for existence, if mandatory, and validation rules before persisted.") @Valid @RequestBody UserAccountDto newUserAccountDto);
+				+ "for existence, if mandatory, and validation rules before persisted.") UserAccountDto newUserAccountDto);
 }
