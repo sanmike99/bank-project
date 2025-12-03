@@ -7,7 +7,9 @@ import com.project.bank.application.usecaseports.UseCaseOutput;
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseInput;
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseOutput;
 import com.project.bank.domain.bo.AccountBo;
-import com.project.bank.domain.serviceports.UserAccountPort;
+import com.project.bank.domain.bo.UserBo;
+import com.project.bank.domain.serviceports.AccountServicePort;
+import com.project.bank.domain.serviceports.UserServicePort;
 import java.util.concurrent.CompletableFuture;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -16,17 +18,22 @@ import lombok.Builder;
 public class CreateUserAccountUseCase implements
 	UseCase<CreateUserAccountUseCaseInput, CreateUserAccountUseCaseOutput> {
 
-	private final UserAccountPort userAccountPort;
+	private final UserServicePort userServicePort;
+	private final AccountServicePort accountServicePort;
 
 	@Override
 	public CompletableFuture<CreateUserAccountUseCaseOutput> execute(final CreateUserAccountUseCaseInput input) {
 
-		AccountBo accountBo = ApplicationConverters.to().UserAccountBoFrom(input);
+		UserBo userBo = ApplicationConverters.to().userBoFrom(input);
+		userBo.validate().throwExceptions();
+		AccountBo accountBo = ApplicationConverters.to().accountBoFrom(input);
 		accountBo.validate().throwExceptions();
 
-		final AccountBo createdAccountBo = userAccountPort.createUserAccount(accountBo);
+		final UserBo createdUserBo = userServicePort.createUser(userBo);
+		final AccountBo createdAccountBo = accountServicePort.createAccount(accountBo);
+
 		return CompletableFuture.completedFuture(
-			ApplicationConverters.to().CreateUserAccountUseCaseOutputFrom(createdAccountBo)
+			ApplicationConverters.to().CreateUserAccountUseCaseOutputFrom(createdUserBo, createdAccountBo)
 		);
 	}
 
@@ -35,13 +42,14 @@ public class CreateUserAccountUseCase implements
 		String dni,
 		String username,
 		String password,
-		String holderName,
-		String iban,
-		Integer balance,
 		String email,
 		String phone,
 		String address,
-		String country
+		String country,
+		String iban,
+		String holderName,
+		Integer balance,
+		String currency
 	) implements UseCaseInput {}
 
 	@Builder(setterPrefix = "with")
@@ -49,12 +57,13 @@ public class CreateUserAccountUseCase implements
 		String dni,
 		String username,
 		String password,
-		String holderName,
-		String iban,
-		Integer balance,
 		String email,
 		String phone,
 		String address,
-		String country
+		String country,
+		String iban,
+		String holderName,
+		Integer balance,
+		String currency
 	) implements UseCaseOutput {}
 }
