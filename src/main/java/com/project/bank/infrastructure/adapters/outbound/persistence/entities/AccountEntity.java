@@ -12,17 +12,14 @@ import org.springframework.data.mongodb.core.mapping.Document;
 @AllArgsConstructor
 @Builder(setterPrefix = "with")
 @Document(collection = "accounts")
-public class UserAccountEntity {
+public class AccountEntity {
 
 	@Id
 	private String id;
-	private String username;
-	private String password;
-	private String holderName;
 	private String iban;
+	private String dni;
+	private String username;
+	private String holderName;
 	private Integer balance;
-	private String email;
-	private String phone;
-	private String address;
-	private String country;
+	private String currency;
 }
