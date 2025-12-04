@@ -1,7 +1,10 @@
 package com.project.bank.infrastructure.adapters.inbound.rest;
 
+import com.project.bank.application.usecases.CreateAccountTransactionUseCase.CreateAccountTransactionUseCaseInput;
+import com.project.bank.application.usecases.CreateAccountTransactionUseCase.CreateAccountTransactionUseCaseOutput;
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseInput;
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseOutput;
+import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionDto;
 import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto;
 
 public class DtoConverters {
@@ -15,7 +18,7 @@ public class DtoConverters {
 		return SINGLETON_INSTANCE;
 	}
 
-	public CreateUserAccountUseCaseInput CreateUserAccountUseCaseInputFrom(UserAccountDto userAccountDto) {
+	public CreateUserAccountUseCaseInput createUserAccountUseCaseInputFrom(UserAccountDto userAccountDto) {
 
 		return CreateUserAccountUseCaseInput.builder()
 			.withDni(userAccountDto.getDni())
@@ -32,7 +35,7 @@ public class DtoConverters {
 			.build();
 	}
 
-	public UserAccountDto UserAccountDtoFrom(CreateUserAccountUseCaseOutput output) {
+	public UserAccountDto userAccountDtoFrom(CreateUserAccountUseCaseOutput output) {
 
 		return UserAccountDto.builder()
 			.withDni(output.dni())
@@ -46,6 +49,36 @@ public class DtoConverters {
 			.withHolderName(output.holderName())
 			.withBalance(output.balance())
 			.withCurrency(output.currency())
+			.build();
+	}
+
+	public CreateAccountTransactionUseCaseInput createAccountTransactionUseCaseInputFrom(
+		AccountTransactionDto accountTransactionDto) {
+
+		return CreateAccountTransactionUseCaseInput.builder()
+			.withTransactionCode(accountTransactionDto.getTransactionCode())
+			.withIbanSource(accountTransactionDto.getIbanSource())
+			.withAmount(accountTransactionDto.getAmount())
+			.withCurrency(accountTransactionDto.getCurrency())
+			.withTransactionDate(accountTransactionDto.getTransactionDate())
+			.withDescription(accountTransactionDto.getDescription())
+			.withTransactionType(accountTransactionDto.getTransactionType())
+			.withIbanDestination(accountTransactionDto.getIbanDestination())
+			.build();
+	}
+
+	public AccountTransactionDto accountTransactionDtoFrom(
+		CreateAccountTransactionUseCaseOutput output) {
+
+		return AccountTransactionDto.builder()
+			.withTransactionCode(output.transactionCode())
+			.withIbanSource(output.ibanSource())
+			.withAmount(output.amount())
+			.withCurrency(output.currency())
+			.withTransactionDate(output.transactionDate())
+			.withDescription(output.description())
+			.withTransactionType(output.transactionType())
+			.withIbanDestination(output.ibanDestination())
 			.build();
 	}
 }

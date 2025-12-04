@@ -1,5 +1,8 @@
 package com.project.bank.infrastructure.adapters.inbound.rest;
 
+import com.project.bank.application.usecases.CreateAccountTransactionUseCase;
+import com.project.bank.application.usecases.CreateAccountTransactionUseCase.CreateAccountTransactionUseCaseInput;
+import com.project.bank.application.usecases.CreateAccountTransactionUseCase.CreateAccountTransactionUseCaseOutput;
 import com.project.bank.application.usecases.CreateUserAccountUseCase;
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseInput;
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseOutput;
@@ -21,10 +24,13 @@ import org.springframework.web.bind.annotation.RestController;
 public class BankResource implements BankResourceApi {
 
 	private final CreateUserAccountUseCase createUserAccountUseCase;
+	private final CreateAccountTransactionUseCase createAccountTransactionUseCase;
 
-	public BankResource(final CreateUserAccountUseCase createUserAccountUseCase) {
+	public BankResource(final CreateUserAccountUseCase createUserAccountUseCase,
+						final CreateAccountTransactionUseCase createAccountTransactionUseCase) {
 
 		this.createUserAccountUseCase = createUserAccountUseCase;
+		this.createAccountTransactionUseCase = createAccountTransactionUseCase;
 	}
 
 	@Override
@@ -39,9 +45,9 @@ public class BankResource implements BankResourceApi {
 			.withRules(MandatoryValidationRules.getUserAccountDtoMandatoryRules())
 			.validate().throwExceptions();
 
-		CreateUserAccountUseCaseInput input = DtoConverters.to().CreateUserAccountUseCaseInputFrom(newUserAccountDto);
+		CreateUserAccountUseCaseInput input = DtoConverters.to().createUserAccountUseCaseInputFrom(newUserAccountDto);
 		CreateUserAccountUseCaseOutput output = createUserAccountUseCase.execute(input).join();
-		return DtoConverters.to().UserAccountDtoFrom(output);
+		return DtoConverters.to().userAccountDtoFrom(output);
 	}
 
 	@Override
@@ -53,6 +59,13 @@ public class BankResource implements BankResourceApi {
 	public AccountTransactionDto createAccountTransaction(
 		@Valid @RequestBody final AccountTransactionDto newAccountTransactionDto) {
 
-		return null;
+		Validator.of(newAccountTransactionDto)
+			.withRules(MandatoryValidationRules.getAccountTransactionDtoMandatoryRules())
+			.validate().throwExceptions();
+
+		CreateAccountTransactionUseCaseInput input = DtoConverters.to()
+			.createAccountTransactionUseCaseInputFrom(newAccountTransactionDto);
+		CreateAccountTransactionUseCaseOutput output = createAccountTransactionUseCase.execute(input).join();
+		return DtoConverters.to().accountTransactionDtoFrom(output);
 	}
 }

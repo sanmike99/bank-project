@@ -14,8 +14,10 @@ import com.project.bank.domain.serviceports.TransactionServicePort;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.concurrent.CompletableFuture;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 
+@AllArgsConstructor
 public class CreateAccountTransactionUseCase
 	implements UseCase<CreateAccountTransactionUseCaseInput, CreateAccountTransactionUseCaseOutput> {
 

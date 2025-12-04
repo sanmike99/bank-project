@@ -1,6 +1,7 @@
 package com.project.bank.infrastructure.adapters.inbound.validators;
 
 import com.project.bank.domain.rules.Rule;
+import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionDto;
 import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto;
 import java.util.List;
 import java.util.Objects;
@@ -10,29 +11,95 @@ public class MandatoryValidationRules {
 
 	private MandatoryValidationRules() {}
 
-	public static final String USER_ACCOUNT_DNI_NOT_NULL_RULE = "VR001";
-	public static final String USER_ACCOUNT_BALANCE_NOT_NULL_RULE = "VR002";
+	public static final String DNI_USER_ACCOUNT_NOT_NULL_RULE = "VR001";
+	public static final String BALANCE_USER_ACCOUNT_NOT_NULL_RULE = "VR002";
+	public static final String TRANSACTION_CODE_ACCOUNT_TRANSACTION_NOT_NULL_RULE = "VR003";
+	public static final String IBAN_SOURCE_ACCOUNT_TRANSACTION_NOT_NULL_RULE = "VR004";
+	public static final String AMOUNT_ACCOUNT_TRANSACTION_NOT_NULL_RULE = "VR005";
+	public static final String TRANSACTION_DATE_ACCOUNT_TRANSACTION_NOT_NULL_RULE = "VR006";
+	public static final String TRANSACTION_TYPE_ACCOUNT_TRANSACTION_NOT_NULL_RULE = "VR007";
 
 	public static List<Rule<UserAccountDto>> getUserAccountDtoMandatoryRules() {
 
 		return List.of(
 			Rule.<UserAccountDto>builder()
-				.withName(USER_ACCOUNT_DNI_NOT_NULL_RULE)
+				.withName(DNI_USER_ACCOUNT_NOT_NULL_RULE)
 				.withAction(user ->
 					{
 						if (Objects.isNull(user.getDni())) {
-							return Optional.of(new RuntimeException(USER_ACCOUNT_DNI_NOT_NULL_RULE));
+							return Optional.of(new RuntimeException(DNI_USER_ACCOUNT_NOT_NULL_RULE));
 						}
 						return Optional.empty();
 					}
 				)
 				.build(),
 			Rule.<UserAccountDto>builder()
-				.withName(USER_ACCOUNT_BALANCE_NOT_NULL_RULE)
+				.withName(BALANCE_USER_ACCOUNT_NOT_NULL_RULE)
 				.withAction(user ->
 					{
 						if (Objects.isNull(user.getBalance())) {
-							return Optional.of(new RuntimeException(USER_ACCOUNT_BALANCE_NOT_NULL_RULE));
+							return Optional.of(new RuntimeException(BALANCE_USER_ACCOUNT_NOT_NULL_RULE));
+						}
+						return Optional.empty();
+					}
+				)
+				.build()
+		);
+	}
+
+	public static List<Rule<AccountTransactionDto>> getAccountTransactionDtoMandatoryRules() {
+
+		return List.of(
+			Rule.<AccountTransactionDto>builder()
+				.withName(TRANSACTION_CODE_ACCOUNT_TRANSACTION_NOT_NULL_RULE)
+				.withAction(transaction ->
+					{
+						if (Objects.isNull(transaction.getTransactionCode())) {
+							return Optional.of(new RuntimeException(TRANSACTION_CODE_ACCOUNT_TRANSACTION_NOT_NULL_RULE));
+						}
+						return Optional.empty();
+					}
+				)
+				.build(),
+			Rule.<AccountTransactionDto>builder()
+				.withName(IBAN_SOURCE_ACCOUNT_TRANSACTION_NOT_NULL_RULE)
+				.withAction(transaction ->
+					{
+						if (Objects.isNull(transaction.getIbanSource())) {
+							return Optional.of(new RuntimeException(IBAN_SOURCE_ACCOUNT_TRANSACTION_NOT_NULL_RULE));
+						}
+						return Optional.empty();
+					}
+				)
+				.build(),
+			Rule.<AccountTransactionDto>builder()
+				.withName(AMOUNT_ACCOUNT_TRANSACTION_NOT_NULL_RULE)
+				.withAction(transaction ->
+					{
+						if (Objects.isNull(transaction.getAmount())) {
+							return Optional.of(new RuntimeException(AMOUNT_ACCOUNT_TRANSACTION_NOT_NULL_RULE));
+						}
+						return Optional.empty();
+					}
+				)
+				.build(),
+			Rule.<AccountTransactionDto>builder()
+				.withName(TRANSACTION_DATE_ACCOUNT_TRANSACTION_NOT_NULL_RULE)
+				.withAction(transaction ->
+					{
+						if (Objects.isNull(transaction.getTransactionDate())) {
+							return Optional.of(new RuntimeException(TRANSACTION_DATE_ACCOUNT_TRANSACTION_NOT_NULL_RULE));
+						}
+						return Optional.empty();
+					}
+				)
+				.build(),
+			Rule.<AccountTransactionDto>builder()
+				.withName(TRANSACTION_TYPE_ACCOUNT_TRANSACTION_NOT_NULL_RULE)
+				.withAction(transaction ->
+					{
+						if (Objects.isNull(transaction.getTransactionType())) {
+							return Optional.of(new RuntimeException(TRANSACTION_TYPE_ACCOUNT_TRANSACTION_NOT_NULL_RULE));
 						}
 						return Optional.empty();
 					}
