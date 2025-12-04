@@ -4,7 +4,6 @@ import static com.tngtech.archunit.base.DescribedPredicate.alwaysTrue;
 import static com.tngtech.archunit.core.domain.JavaClass.Predicates.belongToAnyOf;
 import static com.tngtech.archunit.library.Architectures.layeredArchitecture;
 
-import com.tngtech.archunit.base.DescribedPredicate;
 import com.tngtech.archunit.core.domain.JavaClass;
 import com.tngtech.archunit.core.domain.JavaClass.Predicates;
 import com.tngtech.archunit.core.importer.ImportOption.DoNotIncludeTests;
@@ -32,13 +31,6 @@ class TechnicalStructureTest {
 			alwaysTrue(),
 			JavaClass.Predicates.resideInAPackage("..infrastructure..")
 				.and(Predicates.ENUMS)
-		)
-		.ignoreDependency(
-			DescribedPredicate.not(
-				JavaClass.Predicates.resideInAPackage("es.cecabank.gescomer.orchestrator..")
-					.or(JavaClass.Predicates.resideInAPackage("es.cecabank.speedcode.."))
-			),
-			alwaysTrue()
 		);
 
 }
