@@ -14,16 +14,50 @@ public class MongoAccountServiceAdapter implements AccountServicePort {
 	private final AccountRepository accountRepository;
 
 	@Override
-	public AccountBo createAccount(final AccountBo newAccountBo) {
+	public AccountBo getAccount(final String iban) {
 
-		this.accountRepository.findById(newAccountBo.getIban())
+		return PersistenceConverters.to().accountBoFrom(
+			this.accountRepository.findById(iban).orElseThrow(
+				() -> new RuntimeException("Account with IBAN " + iban + " not found"))
+		);
+	}
+
+	@Override
+	public AccountBo createAccount(final AccountBo accountBo) {
+
+		this.accountRepository.findById(accountBo.getIban())
 			.ifPresent(account -> {
 				throw new RuntimeException("Account already exists");
 			});
 		return PersistenceConverters.to().accountBoFrom(
 			this.accountRepository.save(
-				PersistenceConverters.to().accountEntityFrom(newAccountBo)
+				PersistenceConverters.to().accountEntityFrom(accountBo)
 			)
 		);
+	}
+
+	@Override
+	public AccountBo updateAccount(final AccountBo accountBo) {
+
+		AccountBo currentAccountBo = this.getAccount(accountBo.getIban());
+		AccountBo updatedAccountBo = updateBalanceInAccount(currentAccountBo, accountBo);
+
+		return PersistenceConverters.to().accountBoFrom(
+			this.accountRepository.save(
+				PersistenceConverters.to().accountEntityFrom(updatedAccountBo)
+			)
+		);
+	}
+
+	private AccountBo updateBalanceInAccount(AccountBo currentAccountBo, AccountBo accountBo) {
+
+		return AccountBo.builder()
+			.withIban(currentAccountBo.getIban())
+			.withDni(currentAccountBo.getDni())
+			.withUsername(currentAccountBo.getUsername())
+			.withHolderName(currentAccountBo.getHolderName())
+			.withBalance(currentAccountBo.getBalance().subtract(accountBo.getBalance()))
+			.withCurrency(currentAccountBo.getCurrency())
+			.build();
 	}
 }

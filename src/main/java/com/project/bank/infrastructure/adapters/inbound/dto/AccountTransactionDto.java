@@ -6,6 +6,7 @@ import java.time.Instant;
 
 public class AccountTransactionDto {
 
+	private String transactionCode;
 	private String ibanSource;
 	private BigDecimal amount;
 	private String currency;
