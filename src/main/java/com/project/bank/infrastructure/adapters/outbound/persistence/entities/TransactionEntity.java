@@ -14,7 +14,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder(setterPrefix = "with")
-@Document(collection = "entities")
+@Document(collection = "transactions")
 public class TransactionEntity {
 
 	@Id
