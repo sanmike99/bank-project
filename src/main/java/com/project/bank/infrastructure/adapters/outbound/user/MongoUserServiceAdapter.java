@@ -18,7 +18,7 @@ public class MongoUserServiceAdapter implements UserServicePort {
 
 		return PersistenceConverters.to().userBoFrom(
 			this.userRepository.findById(newUserBo.getDni())
-				.orElse(this.userRepository.save(
+				.orElseGet(() -> this.userRepository.save(
 					PersistenceConverters.to().userEntityFrom(newUserBo))
 				)
 		);
