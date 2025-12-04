@@ -4,6 +4,7 @@ import com.project.bank.domain.bo.AccountBo;
 import com.project.bank.domain.bo.AccountBo.AccountBoBuilder;
 import com.project.bank.domain.bo.UserBo;
 import com.project.bank.domain.bo.UserBo.UserBoBuilder;
+import java.math.BigDecimal;
 
 public class DomainMother {
 
@@ -56,7 +57,7 @@ public class DomainMother {
 		public static final String TEST_DNI = "12345678X";
 		public static final String TEST_USERNAME = "TEST_USER";
 		public static final String TEST_HOLDERNAME = "TEST_HOLDER";
-		public static final Integer TEST_BALANCE = 1000;
+		public static final BigDecimal TEST_BALANCE = BigDecimal.valueOf(1000);
 		public static final String TEST_CURRENCY = "EUR";
 	}
 }

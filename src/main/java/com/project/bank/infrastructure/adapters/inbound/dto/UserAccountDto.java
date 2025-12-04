@@ -1,6 +1,7 @@
 package com.project.bank.infrastructure.adapters.inbound.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import java.math.BigDecimal;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -20,6 +21,6 @@ public class UserAccountDto {
 	private String country;
 	private String iban;
 	private String holderName;
-	private Integer balance;
+	private BigDecimal balance;
 	private String currency;
 }

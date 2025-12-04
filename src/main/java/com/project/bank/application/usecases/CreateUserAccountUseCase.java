@@ -10,6 +10,7 @@ import com.project.bank.domain.bo.AccountBo;
 import com.project.bank.domain.bo.UserBo;
 import com.project.bank.domain.serviceports.AccountServicePort;
 import com.project.bank.domain.serviceports.UserServicePort;
+import java.math.BigDecimal;
 import java.util.concurrent.CompletableFuture;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -48,7 +49,7 @@ public class CreateUserAccountUseCase implements
 		String country,
 		String iban,
 		String holderName,
-		Integer balance,
+		BigDecimal balance,
 		String currency
 	) implements UseCaseInput {}
 
@@ -63,7 +64,7 @@ public class CreateUserAccountUseCase implements
 		String country,
 		String iban,
 		String holderName,
-		Integer balance,
+		BigDecimal balance,
 		String currency
 	) implements UseCaseOutput {}
 }

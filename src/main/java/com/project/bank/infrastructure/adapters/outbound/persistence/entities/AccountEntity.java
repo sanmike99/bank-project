@@ -1,5 +1,6 @@
 package com.project.bank.infrastructure.adapters.outbound.persistence.entities;
 
+import java.math.BigDecimal;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -20,6 +21,6 @@ public class AccountEntity {
 	private String dni;
 	private String username;
 	private String holderName;
-	private Integer balance;
+	private BigDecimal balance;
 	private String currency;
 }
