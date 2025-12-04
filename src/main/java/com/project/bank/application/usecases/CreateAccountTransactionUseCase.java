@@ -41,9 +41,7 @@ public class CreateAccountTransactionUseCase
 
 		TransactionBo transactionBo = transactionServicePort.createTransaction(newTransactionBo);
 		AccountBo accountBo = accountServicePort.updateAccount(
-			AccountBo.builder()
-				.withIban(transactionBo.getIbanSource())
-				.withBalance(transactionBo.getAmount()).build());
+			updateBalanceInAccount(currentAccountBo, transactionBo));
 
 		return CompletableFuture.completedFuture(
 			ApplicationConverters.to().createAccountTransactionUseCaseOutputBuilderFrom(accountBo, transactionBo)
@@ -74,4 +72,19 @@ public class CreateAccountTransactionUseCase
 		TransactionType transactionType,
 		String ibanDestination
 	) implements UseCaseOutput {}
+
+	private AccountBo updateBalanceInAccount(AccountBo currentAccountBo, TransactionBo transactionBo) {
+
+		return AccountBo.builder()
+			.withIban(currentAccountBo.getIban())
+			.withDni(currentAccountBo.getDni())
+			.withUsername(currentAccountBo.getUsername())
+			.withHolderName(currentAccountBo.getHolderName())
+			.withBalance(transactionBo.getTransactionType().equals(TransactionType.DEPOSIT) ?
+				currentAccountBo.getBalance().add(transactionBo.getAmount()) :
+				currentAccountBo.getBalance().subtract(transactionBo.getAmount())
+			)
+			.withCurrency(currentAccountBo.getCurrency())
+			.build();
+	}
 }

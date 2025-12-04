@@ -39,25 +39,12 @@ public class MongoAccountServiceAdapter implements AccountServicePort {
 	@Override
 	public AccountBo updateAccount(final AccountBo accountBo) {
 
-		AccountBo currentAccountBo = this.getAccount(accountBo.getIban());
-		AccountBo updatedAccountBo = updateBalanceInAccount(currentAccountBo, accountBo);
+		this.getAccount(accountBo.getIban());
 
 		return PersistenceConverters.to().accountBoFrom(
 			this.accountRepository.save(
-				PersistenceConverters.to().accountEntityFrom(updatedAccountBo)
+				PersistenceConverters.to().accountEntityFrom(accountBo)
 			)
 		);
-	}
-
-	private AccountBo updateBalanceInAccount(AccountBo currentAccountBo, AccountBo accountBo) {
-
-		return AccountBo.builder()
-			.withIban(currentAccountBo.getIban())
-			.withDni(currentAccountBo.getDni())
-			.withUsername(currentAccountBo.getUsername())
-			.withHolderName(currentAccountBo.getHolderName())
-			.withBalance(currentAccountBo.getBalance().subtract(accountBo.getBalance()))
-			.withCurrency(currentAccountBo.getCurrency())
-			.build();
 	}
 }
