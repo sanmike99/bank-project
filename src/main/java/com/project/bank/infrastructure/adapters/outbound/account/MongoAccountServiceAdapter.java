@@ -17,7 +17,7 @@ public class MongoAccountServiceAdapter implements AccountServicePort {
 	public AccountBo createAccount(final AccountBo newAccountBo) {
 
 		this.accountRepository.findById(newAccountBo.getIban())
-			.ifPresent(user -> {
+			.ifPresent(account -> {
 				throw new RuntimeException("Account already exists");
 			});
 		return PersistenceConverters.to().accountBoFrom(

@@ -1,8 +1,12 @@
 package com.project.bank.infrastructure.adapters.outbound.persistence;
 
 import com.project.bank.domain.bo.AccountBo;
+import com.project.bank.domain.bo.TransactionBo;
+import com.project.bank.domain.bo.TransactionBo.TransactionBoBuilder;
 import com.project.bank.domain.bo.UserBo;
 import com.project.bank.infrastructure.adapters.outbound.persistence.entities.AccountEntity;
+import com.project.bank.infrastructure.adapters.outbound.persistence.entities.TransactionEntity;
+import com.project.bank.infrastructure.adapters.outbound.persistence.entities.TransactionEntity.TransactionEntityBuilder;
 import com.project.bank.infrastructure.adapters.outbound.persistence.entities.UserEntity;
 
 public class PersistenceConverters {
@@ -66,5 +70,31 @@ public class PersistenceConverters {
 			.withAddress(userEntity.getAddress())
 			.withCountry(userEntity.getCountry())
 			.build();
+	}
+
+	public TransactionEntityBuilder transactionEntityBuilderFrom(TransactionBo transactionBo) {
+
+		return TransactionEntity.builder()
+			.withTransactionCode(transactionBo.getTransactionCode())
+			.withIbanSource(transactionBo.getIbanSource())
+			.withAmount(transactionBo.getAmount())
+			.withCurrency(transactionBo.getCurrency())
+			.withTransactionDate(transactionBo.getTransactionDate())
+			.withDescription(transactionBo.getDescription())
+			.withTransactionType(transactionBo.getTransactionType())
+			.withIbanDestination(transactionBo.getIbanDestination());
+	}
+
+	public TransactionBoBuilder transactionBoBuilderFrom(TransactionEntity transactionEntity) {
+
+		return TransactionBo.builder()
+			.withTransactionCode(transactionEntity.getTransactionCode())
+			.withIbanSource(transactionEntity.getIbanSource())
+			.withAmount(transactionEntity.getAmount())
+			.withCurrency(transactionEntity.getCurrency())
+			.withTransactionDate(transactionEntity.getTransactionDate())
+			.withDescription(transactionEntity.getDescription())
+			.withTransactionType(transactionEntity.getTransactionType())
+			.withIbanDestination(transactionEntity.getIbanDestination());
 	}
 }
