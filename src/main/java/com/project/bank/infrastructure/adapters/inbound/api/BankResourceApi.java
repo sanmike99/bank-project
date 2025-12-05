@@ -1,7 +1,7 @@
 package com.project.bank.infrastructure.adapters.inbound.api;
 
 import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionDto;
-import com.project.bank.infrastructure.adapters.inbound.dto.ErrorResponse;
+import com.project.bank.infrastructure.adapters.inbound.dto.BankErrorResponse;
 import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -22,7 +22,7 @@ public interface BankResourceApi {
 				@Content(mediaType = "application/json", schema = @Schema(implementation = UserAccountDto.class))
 			}),
 			@ApiResponse(responseCode = "409", description = "Conflict on the state of the User Account.", content = {
-				@Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))
+				@Content(mediaType = "application/json", schema = @Schema(implementation = BankErrorResponse.class))
 			}),
 		}
 	)
