@@ -29,4 +29,11 @@ public class E {
 		exception.setCode(this.code);
 		return exception.log();
 	}
+
+	public BankException doThrow(final ValidationExceptions validationException, final Object... arguments) {
+
+		BankException exception = new BankException(this.getMessage(arguments), validationException);
+		exception.setCode(this.code);
+		return exception.log();
+	}
 }

@@ -1,6 +1,7 @@
 package com.project.bank.infrastructure.exceptions;
 
 import com.project.bank.domain.exceptions.BankException;
+import com.project.bank.domain.exceptions.ValidationExceptions;
 import com.project.bank.infrastructure.adapters.inbound.dto.BankErrorInstance;
 import com.project.bank.infrastructure.adapters.inbound.dto.BankErrorResponse;
 import java.util.List;
@@ -23,6 +24,13 @@ public class GlobalExceptionsHandler {
 	@ExceptionHandler({BankException.class})
 	public ResponseEntity<BankErrorResponse> handleBankException(final BankException exception) {
 
+		if (exception.getValidationExceptions() instanceof ValidationExceptions) {
+			return new ResponseEntity<>(
+				BankErrorResponse.builder().withErrors(this.generateErrorsInnerList(exception)).build(),
+				HttpStatus.BAD_REQUEST
+			);
+		}
+
 		return new ResponseEntity<>(
 			BankErrorResponse.builder().withErrors(List.of(buildBankErrorInstance(exception))).build(),
 			EXCEPTION_STATUS_MAP.getOrDefault(exception.getCode(), HttpStatus.INTERNAL_SERVER_ERROR)
@@ -35,5 +43,12 @@ public class GlobalExceptionsHandler {
 			.withCode(exception.getCode())
 			.withMessage(exception.getMessage())
 			.build();
+	}
+
+	private List<BankErrorInstance> generateErrorsInnerList(BankException exception) {
+
+		return exception.getPayload(ValidationExceptions.class).getExceptions().stream()
+			.map(this::buildBankErrorInstance)
+			.toList();
 	}
 }
