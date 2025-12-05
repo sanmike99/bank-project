@@ -1,5 +1,8 @@
 package com.project.bank.infrastructure.adapters.inbound.validators;
 
+import com.project.bank.domain.exceptions.BankException;
+import com.project.bank.domain.exceptions.DomainExceptionsCatalog;
+import com.project.bank.domain.exceptions.ValidationExceptions;
 import com.project.bank.domain.rules.Rule;
 import java.util.ArrayList;
 import java.util.List;
@@ -9,7 +12,7 @@ public class Validator<T> {
 
 	private T dto;
 	private List<Rule<T>> rules = new ArrayList<>();
-	private List<Exception> exceptions = new ArrayList<>();
+	private List<BankException> exceptions = new ArrayList<>();
 
 	public Validator(T dto) {
 
@@ -34,7 +37,9 @@ public class Validator<T> {
 	public void throwExceptions() {
 
 		if (!this.exceptions.isEmpty()) {
-			throw new RuntimeException(this.exceptions.toString());
+			throw DomainExceptionsCatalog.VALIDATION_FIELD_EXCEPTIONS.doThrow(
+				ValidationExceptions.builder().withExceptions(this.exceptions).build()
+			);
 		}
 	}
 

@@ -3,6 +3,7 @@ package com.project.bank.infrastructure.adapters.inbound.validators;
 import com.project.bank.domain.rules.Rule;
 import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionDto;
 import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto;
+import com.project.bank.infrastructure.exceptions.InfrastructureExceptionsCatalog;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -27,7 +28,11 @@ public class MandatoryValidationRules {
 				.withAction(user ->
 					{
 						if (Objects.isNull(user.getDni())) {
-							return Optional.of(new RuntimeException(DNI_USER_ACCOUNT_NOT_NULL_RULE));
+							return Optional.of(
+								InfrastructureExceptionsCatalog.MISSING_MANDATORY_FIELD.doThrow(
+									"DNI"
+								)
+							);
 						}
 						return Optional.empty();
 					}
@@ -38,7 +43,11 @@ public class MandatoryValidationRules {
 				.withAction(user ->
 					{
 						if (Objects.isNull(user.getBalance())) {
-							return Optional.of(new RuntimeException(BALANCE_USER_ACCOUNT_NOT_NULL_RULE));
+							return Optional.of(
+								InfrastructureExceptionsCatalog.MISSING_MANDATORY_FIELD.doThrow(
+									"BALANCE"
+								)
+							);
 						}
 						return Optional.empty();
 					}
@@ -55,7 +64,11 @@ public class MandatoryValidationRules {
 				.withAction(transaction ->
 					{
 						if (Objects.isNull(transaction.getTransactionCode())) {
-							return Optional.of(new RuntimeException(TRANSACTION_CODE_ACCOUNT_TRANSACTION_NOT_NULL_RULE));
+							return Optional.of(
+								InfrastructureExceptionsCatalog.MISSING_MANDATORY_FIELD.doThrow(
+									"TRANSACTION_CODE"
+								)
+							);
 						}
 						return Optional.empty();
 					}
@@ -66,7 +79,11 @@ public class MandatoryValidationRules {
 				.withAction(transaction ->
 					{
 						if (Objects.isNull(transaction.getIbanSource())) {
-							return Optional.of(new RuntimeException(IBAN_SOURCE_ACCOUNT_TRANSACTION_NOT_NULL_RULE));
+							return Optional.of(
+								InfrastructureExceptionsCatalog.MISSING_MANDATORY_FIELD.doThrow(
+									"IBAN_SOURCE"
+								)
+							);
 						}
 						return Optional.empty();
 					}
@@ -77,7 +94,11 @@ public class MandatoryValidationRules {
 				.withAction(transaction ->
 					{
 						if (Objects.isNull(transaction.getAmount())) {
-							return Optional.of(new RuntimeException(AMOUNT_ACCOUNT_TRANSACTION_NOT_NULL_RULE));
+							return Optional.of(
+								InfrastructureExceptionsCatalog.MISSING_MANDATORY_FIELD.doThrow(
+									"AMOUNT"
+								)
+							);
 						}
 						return Optional.empty();
 					}
@@ -88,7 +109,11 @@ public class MandatoryValidationRules {
 				.withAction(transaction ->
 					{
 						if (Objects.isNull(transaction.getTransactionDate())) {
-							return Optional.of(new RuntimeException(TRANSACTION_DATE_ACCOUNT_TRANSACTION_NOT_NULL_RULE));
+							return Optional.of(
+								InfrastructureExceptionsCatalog.MISSING_MANDATORY_FIELD.doThrow(
+									"TRANSACTION_DATE"
+								)
+							);
 						}
 						return Optional.empty();
 					}
@@ -99,7 +124,11 @@ public class MandatoryValidationRules {
 				.withAction(transaction ->
 					{
 						if (Objects.isNull(transaction.getTransactionType())) {
-							return Optional.of(new RuntimeException(TRANSACTION_TYPE_ACCOUNT_TRANSACTION_NOT_NULL_RULE));
+							return Optional.of(
+								InfrastructureExceptionsCatalog.MISSING_MANDATORY_FIELD.doThrow(
+									"TRANSACTION_TYPE"
+								)
+							);
 						}
 						return Optional.empty();
 					}
