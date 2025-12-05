@@ -1,0 +1,38 @@
+package com.project.bank.infrastructure.exceptions;
+
+import com.project.bank.domain.exceptions.BankException;
+import com.project.bank.infrastructure.adapters.inbound.dto.BankErrorInstance;
+import com.project.bank.infrastructure.adapters.inbound.dto.BankErrorResponse;
+import java.util.List;
+import java.util.Map;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+
+@ControllerAdvice
+public class GlobalExceptionsHandler {
+
+	private static final Map<String, HttpStatus> EXCEPTION_STATUS_MAP = Map.ofEntries(
+		Map.entry(
+			InfrastructureExceptionsCatalog.ACCOUNT_NOT_FOUND.getCode(), HttpStatus.NOT_FOUND
+		)
+	);
+
+	@ExceptionHandler({BankException.class})
+	public ResponseEntity<BankErrorResponse> handleBankException(final BankException exception) {
+
+		return new ResponseEntity<>(
+			BankErrorResponse.builder().withErrors(List.of(buildBankErrorInstance(exception))).build(),
+			EXCEPTION_STATUS_MAP.getOrDefault(exception.getCode(), HttpStatus.INTERNAL_SERVER_ERROR)
+		);
+	}
+
+	private BankErrorInstance buildBankErrorInstance(BankException exception) {
+
+		return BankErrorInstance.builder()
+			.withCode(exception.getCode())
+			.withMessage(exception.getMessage())
+			.build();
+	}
+}
