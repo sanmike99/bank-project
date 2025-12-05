@@ -7,9 +7,7 @@ public enum TransactionType {
 	DEPOSIT("DEPOSIT"),
 	WITHDRAW("WITHDRAW"),
 	TRANSFER("TRANSFER"),
-	PAYMENT("PAYMENT"),
-	REFUND("REFUND"),
-	;
+	PAYMENT("PAYMENT");
 
 	private String value;
 

@@ -34,35 +34,33 @@ public class CreateAccountTransactionUseCase
 
 		AccountBo currentAccountBo = accountServicePort.getAccount(newTransactionBo.getIbanSource());
 
-		if (newTransactionBo.getTransactionType().equals(TransactionType.DEPOSIT)) {
-			TransactionBo transactionBo = transactionServicePort.createTransaction(newTransactionBo);
-			AccountBo accountBo = accountServicePort.updateAccount(updateBalanceInAccount(currentAccountBo,
-				newTransactionBo.getTransactionType(), newTransactionBo.getAmount())
-			);
+		CreateAccountTransactionUseCaseOutput output =
+			switch (newTransactionBo.getTransactionType()) {
+				case TransactionType.DEPOSIT ->
+					createTransactionUpdateAccountProcess(currentAccountBo, newTransactionBo,
+						newTransactionBo.getTransactionType(), true);
+				case TransactionType.WITHDRAW -> {
+					if (currentAccountBo.getBalance().compareTo(newTransactionBo.getAmount()) < 0) {
+						throw DomainExceptionsCatalog.TRANSACTION_FUNDS_EXCEPTION.doThrow();
+					}
+					yield createTransactionUpdateAccountProcess(currentAccountBo, newTransactionBo,
+						newTransactionBo.getTransactionType(), true);
+				}
+				case TransactionType.TRANSFER, TransactionType.PAYMENT -> {
+					if (currentAccountBo.getBalance().compareTo(newTransactionBo.getAmount()) < 0) {
+						throw DomainExceptionsCatalog.TRANSACTION_FUNDS_EXCEPTION.doThrow();
+					}
+					AccountBo destinationAccountBo = accountServicePort.getAccount(
+						newTransactionBo.getIbanDestination());
 
-			return CompletableFuture.completedFuture(
-				ApplicationConverters.to().createAccountTransactionUseCaseOutputBuilderFrom(accountBo, transactionBo)
-					.build()
-			);
-		}
+					createTransactionUpdateAccountProcess(destinationAccountBo, newTransactionBo,
+						TransactionType.DEPOSIT, false);
+					yield createTransactionUpdateAccountProcess(currentAccountBo, newTransactionBo,
+						newTransactionBo.getTransactionType(), true);
+				}
+			};
 
-		if (currentAccountBo.getBalance().compareTo(newTransactionBo.getAmount()) < 0) {
-			throw DomainExceptionsCatalog.TRANSACTION_FUNDS_EXCEPTION.doThrow();
-		}
-
-		AccountBo destinationAccountBo = accountServicePort.getAccount(newTransactionBo.getIbanDestination());
-		TransactionBo transactionBo = transactionServicePort.createTransaction(newTransactionBo);
-		AccountBo accountBo = accountServicePort.updateAccount(updateBalanceInAccount(currentAccountBo,
-			newTransactionBo.getTransactionType(), newTransactionBo.getAmount())
-		);
-		accountServicePort.updateAccount(updateBalanceInAccount(destinationAccountBo,
-			TransactionType.DEPOSIT, newTransactionBo.getAmount())
-		);
-
-		return CompletableFuture.completedFuture(
-			ApplicationConverters.to().createAccountTransactionUseCaseOutputBuilderFrom(accountBo, transactionBo)
-				.build()
-		);
+		return CompletableFuture.completedFuture(output);
 	}
 
 	@Builder(setterPrefix = "with")
@@ -88,6 +86,22 @@ public class CreateAccountTransactionUseCase
 		TransactionType transactionType,
 		String ibanDestination
 	) implements UseCaseOutput {}
+
+	private CreateAccountTransactionUseCaseOutput createTransactionUpdateAccountProcess(AccountBo currentAccountBo,
+																						TransactionBo newTransactionBo,
+																						TransactionType transactionType,
+																						boolean shouldCreateTransaction) {
+
+		TransactionBo transactionBo = shouldCreateTransaction ?
+			transactionServicePort.createTransaction(newTransactionBo) : newTransactionBo;
+		AccountBo accountBo = accountServicePort.updateAccount(updateBalanceInAccount(currentAccountBo,
+			transactionType, newTransactionBo.getAmount())
+		);
+
+		return ApplicationConverters.to().createAccountTransactionUseCaseOutputBuilderFrom(accountBo, transactionBo)
+			.build();
+
+	}
 
 	private AccountBo updateBalanceInAccount(AccountBo currentAccountBo,
 											 TransactionType transactionType, BigDecimal transactionAmount) {
