@@ -4,6 +4,7 @@ import com.project.bank.domain.bo.AccountBo;
 import com.project.bank.domain.serviceports.AccountServicePort;
 import com.project.bank.infrastructure.adapters.outbound.persistence.PersistenceConverters;
 import com.project.bank.infrastructure.adapters.outbound.persistence.repositories.AccountRepository;
+import com.project.bank.infrastructure.exceptions.InfrastructureExceptionsCatalog;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -18,7 +19,9 @@ public class MongoAccountServiceAdapter implements AccountServicePort {
 
 		return PersistenceConverters.to().accountBoFrom(
 			this.accountRepository.findById(iban).orElseThrow(
-				() -> new RuntimeException("Account with IBAN " + iban + " not found"))
+				() -> InfrastructureExceptionsCatalog.ACCOUNT_NOT_FOUND.doThrow(
+					iban
+				))
 		);
 	}
 
@@ -27,7 +30,9 @@ public class MongoAccountServiceAdapter implements AccountServicePort {
 
 		this.accountRepository.findById(accountBo.getIban())
 			.ifPresent(account -> {
-				throw new RuntimeException("Account already exists");
+				throw InfrastructureExceptionsCatalog.ACCOUNT_ALREADY_EXISTS.doThrow(
+					accountBo.getIban()
+				);
 			});
 		return PersistenceConverters.to().accountBoFrom(
 			this.accountRepository.save(

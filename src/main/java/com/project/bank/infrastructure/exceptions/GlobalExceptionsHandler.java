@@ -14,9 +14,10 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 public class GlobalExceptionsHandler {
 
 	private static final Map<String, HttpStatus> EXCEPTION_STATUS_MAP = Map.ofEntries(
-		Map.entry(
-			InfrastructureExceptionsCatalog.ACCOUNT_NOT_FOUND.getCode(), HttpStatus.NOT_FOUND
-		)
+		Map.entry(InfrastructureExceptionsCatalog.ACCOUNT_NOT_FOUND.getCode(), HttpStatus.NOT_FOUND),
+		Map.entry(InfrastructureExceptionsCatalog.ACCOUNT_ALREADY_EXISTS.getCode(), HttpStatus.CONFLICT),
+		Map.entry(InfrastructureExceptionsCatalog.TRANSACTION_ALREADY_EXISTS.getCode(), HttpStatus.CONFLICT),
+		Map.entry(InfrastructureExceptionsCatalog.MISSING_MANDATORY_FIELD.getCode(), HttpStatus.BAD_REQUEST)
 	);
 
 	@ExceptionHandler({BankException.class})

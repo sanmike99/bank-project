@@ -4,6 +4,7 @@ import com.project.bank.domain.bo.TransactionBo;
 import com.project.bank.domain.serviceports.TransactionServicePort;
 import com.project.bank.infrastructure.adapters.outbound.persistence.PersistenceConverters;
 import com.project.bank.infrastructure.adapters.outbound.persistence.repositories.TransactionRepository;
+import com.project.bank.infrastructure.exceptions.InfrastructureExceptionsCatalog;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -18,7 +19,9 @@ public class MongoTransactionServiceAdapter implements TransactionServicePort {
 
 		this.transactionRepository.findByTransactionCode(newTransactionBo.getTransactionCode())
 			.ifPresent(transaction -> {
-				throw new RuntimeException("Transaction code already exists");
+				throw InfrastructureExceptionsCatalog.TRANSACTION_ALREADY_EXISTS.doThrow(
+					transaction.getTransactionCode()
+				);
 			});
 		return PersistenceConverters.to().transactionBoBuilderFrom(
 			this.transactionRepository.save(
