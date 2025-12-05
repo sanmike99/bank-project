@@ -34,15 +34,30 @@ public class CreateAccountTransactionUseCase
 
 		AccountBo currentAccountBo = accountServicePort.getAccount(newTransactionBo.getIbanSource());
 
-		if (!newTransactionBo.getTransactionType().equals(TransactionType.DEPOSIT)) {
-			if (currentAccountBo.getBalance().compareTo(newTransactionBo.getAmount()) < 0) {
-				throw DomainExceptionsCatalog.TRANSACTION_FUNDS_EXCEPTION.doThrow();
-			}
+		if (newTransactionBo.getTransactionType().equals(TransactionType.DEPOSIT)) {
+			TransactionBo transactionBo = transactionServicePort.createTransaction(newTransactionBo);
+			AccountBo accountBo = accountServicePort.updateAccount(updateBalanceInAccount(currentAccountBo,
+				newTransactionBo.getTransactionType(), newTransactionBo.getAmount())
+			);
+
+			return CompletableFuture.completedFuture(
+				ApplicationConverters.to().createAccountTransactionUseCaseOutputBuilderFrom(accountBo, transactionBo)
+					.build()
+			);
 		}
 
+		if (currentAccountBo.getBalance().compareTo(newTransactionBo.getAmount()) < 0) {
+			throw DomainExceptionsCatalog.TRANSACTION_FUNDS_EXCEPTION.doThrow();
+		}
+
+		AccountBo destinationAccountBo = accountServicePort.getAccount(newTransactionBo.getIbanDestination());
 		TransactionBo transactionBo = transactionServicePort.createTransaction(newTransactionBo);
-		AccountBo accountBo = accountServicePort.updateAccount(
-			updateBalanceInAccount(currentAccountBo, transactionBo));
+		AccountBo accountBo = accountServicePort.updateAccount(updateBalanceInAccount(currentAccountBo,
+			newTransactionBo.getTransactionType(), newTransactionBo.getAmount())
+		);
+		accountServicePort.updateAccount(updateBalanceInAccount(destinationAccountBo,
+			TransactionType.DEPOSIT, newTransactionBo.getAmount())
+		);
 
 		return CompletableFuture.completedFuture(
 			ApplicationConverters.to().createAccountTransactionUseCaseOutputBuilderFrom(accountBo, transactionBo)
@@ -74,16 +89,17 @@ public class CreateAccountTransactionUseCase
 		String ibanDestination
 	) implements UseCaseOutput {}
 
-	private AccountBo updateBalanceInAccount(AccountBo currentAccountBo, TransactionBo transactionBo) {
+	private AccountBo updateBalanceInAccount(AccountBo currentAccountBo,
+											 TransactionType transactionType, BigDecimal transactionAmount) {
 
 		return AccountBo.builder()
 			.withIban(currentAccountBo.getIban())
 			.withDni(currentAccountBo.getDni())
 			.withUsername(currentAccountBo.getUsername())
 			.withHolderName(currentAccountBo.getHolderName())
-			.withBalance(transactionBo.getTransactionType().equals(TransactionType.DEPOSIT) ?
-				currentAccountBo.getBalance().add(transactionBo.getAmount()) :
-				currentAccountBo.getBalance().subtract(transactionBo.getAmount())
+			.withBalance(transactionType.equals(TransactionType.DEPOSIT) ?
+				currentAccountBo.getBalance().add(transactionAmount) :
+				currentAccountBo.getBalance().subtract(transactionAmount)
 			)
 			.withCurrency(currentAccountBo.getCurrency())
 			.build();
