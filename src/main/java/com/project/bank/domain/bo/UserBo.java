@@ -1,5 +1,6 @@
 package com.project.bank.domain.bo;
 
+import com.project.bank.domain.exceptions.DomainExceptionsCatalog;
 import com.project.bank.domain.rules.Rule;
 import java.util.List;
 import java.util.Objects;
@@ -24,12 +25,12 @@ public class UserBo extends ValidateBo<UserBo> {
 
 		return List.of(
 			Rule.<UserBo>builder()
-				.withName("VR001")
+				.withName("U-VR001")
 				.withPrecondition(user -> Objects.nonNull(user.getDni()))
 				.withAction(user -> {
 					if (!user.getDni().matches("\\d{8}[A-Z]$")) {
 						return Optional.of(
-							new RuntimeException("Dni incorrect format. Must have 8 digits and one letter.")
+							DomainExceptionsCatalog.DNI_FIELD_EXCEPTION.doThrow()
 						);
 					}
 					return Optional.empty();

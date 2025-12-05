@@ -1,5 +1,6 @@
 package com.project.bank.domain.bo;
 
+import com.project.bank.domain.exceptions.DomainExceptionsCatalog;
 import com.project.bank.domain.model.TransactionType;
 import com.project.bank.domain.rules.Rule;
 import java.math.BigDecimal;
@@ -33,7 +34,7 @@ public class TransactionBo extends ValidateBo<TransactionBo> {
 				.withAction(transaction -> {
 					if (!transaction.getIbanSource().matches("^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$")) {
 						return Optional.of(
-							new RuntimeException("The source iban must have the correct pattern.")
+							DomainExceptionsCatalog.IBAN_FIELD_EXCEPTION.doThrow("SOURCE")
 						);
 					}
 					return Optional.empty();
@@ -45,7 +46,7 @@ public class TransactionBo extends ValidateBo<TransactionBo> {
 				.withAction(transaction -> {
 					if (!transaction.getIbanDestination().matches("^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$")) {
 						return Optional.of(
-							new RuntimeException("The destination iban must have the correct pattern.")
+							DomainExceptionsCatalog.IBAN_FIELD_EXCEPTION.doThrow("DESTINATION")
 						);
 					}
 					return Optional.empty();
@@ -57,7 +58,7 @@ public class TransactionBo extends ValidateBo<TransactionBo> {
 				.withAction(transaction -> {
 					if (transaction.getAmount().compareTo(BigDecimal.ZERO) <= 0) {
 						return Optional.of(
-							new RuntimeException("The operation amount must be greater than 0.")
+							DomainExceptionsCatalog.AMOUNT_FIELD_EXCEPTION.doThrow()
 						);
 					}
 					return Optional.empty();

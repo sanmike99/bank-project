@@ -1,5 +1,6 @@
 package com.project.bank.domain.bo;
 
+import com.project.bank.domain.exceptions.DomainExceptionsCatalog;
 import com.project.bank.domain.rules.Rule;
 import java.math.BigDecimal;
 import java.util.List;
@@ -24,11 +25,25 @@ public class AccountBo extends ValidateBo<AccountBo> {
 
 		return List.of(
 			Rule.<AccountBo>builder()
-				.withName("VR002")
-				.withPrecondition(user -> Objects.nonNull(user.getBalance()))
-				.withAction(user -> {
-					if (user.getBalance().compareTo(BigDecimal.ZERO) < 0) {
-						return Optional.of(new RuntimeException("Balance can´t be negative"));
+				.withName("A-VR001")
+				.withPrecondition(account -> Objects.nonNull(account.getIban()))
+				.withAction(account -> {
+					if (!account.getIban().matches("^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$")) {
+						return Optional.of(
+							DomainExceptionsCatalog.IBAN_FIELD_EXCEPTION.doThrow("")
+						);
+					}
+					return Optional.empty();
+				})
+				.build(),
+			Rule.<AccountBo>builder()
+				.withName("A-VR002")
+				.withPrecondition(account -> Objects.nonNull(account.getBalance()))
+				.withAction(account -> {
+					if (account.getBalance().compareTo(BigDecimal.ZERO) < 0) {
+						return Optional.of(
+							DomainExceptionsCatalog.BALANCE_FIELD_EXCEPTION.doThrow()
+						);
 					}
 					return Optional.empty();
 				})

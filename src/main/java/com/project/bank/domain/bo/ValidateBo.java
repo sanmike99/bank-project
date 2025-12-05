@@ -1,5 +1,8 @@
 package com.project.bank.domain.bo;
 
+import com.project.bank.domain.exceptions.BankException;
+import com.project.bank.domain.exceptions.DomainExceptionsCatalog;
+import com.project.bank.domain.exceptions.ValidationExceptions;
 import com.project.bank.domain.rules.Rule;
 import java.util.List;
 import java.util.Objects;
@@ -9,7 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public abstract class ValidateBo<T extends ValidateBo<T>> {
 
-	private List<Exception> exceptions;
+	private List<BankException> exceptions;
 
 	public abstract List<Rule<T>> generateValidationRules();
 
@@ -33,7 +36,9 @@ public abstract class ValidateBo<T extends ValidateBo<T>> {
 	public void throwExceptions() {
 
 		if (Objects.nonNull(this.exceptions) && !this.exceptions.isEmpty()) {
-			throw new RuntimeException(this.exceptions.toString());
+			throw DomainExceptionsCatalog.VALIDATION_FIELD_EXCEPTIONS.doThrow(
+				ValidationExceptions.builder().withExceptions(this.exceptions).build()
+			);
 		}
 	}
 }
