@@ -12,6 +12,12 @@ public class DomainExceptionsCatalog {
 		"The %s iban must have the correct pattern.");
 	public static final E BALANCE_FIELD_EXCEPTION = new E("BALANCE_FIELD_EXCEPTIONS",
 		"Balance can't be negative.");
-	public static final E AMOUNT_FIELD_EXCEPTION = new E("BALANCE_FIELD_EXCEPTIONS",
+	public static final E AMOUNT_FIELD_EXCEPTION = new E("AMOUNT_FIELD_EXCEPTION",
 		"The operation amount must be greater than 0.");
+
+	public static final E TRANSACTION_FUNDS_EXCEPTION = new E("TRANSACTION_FUNDS_EXCEPTION",
+		"Cannot complete transaction. Insufficient funds");
+	public static final E IBAN_DESTINATION_MANDATORY_FIELD_EXCEPTION = new E(
+		"IBAN_DESTINATION_MANDATORY_FIELD_EXCEPTION",
+		"IBAN DESTINATION is required when TRANSFER or PAYMENT operation.");
 }

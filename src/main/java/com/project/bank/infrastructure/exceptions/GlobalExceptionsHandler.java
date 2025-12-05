@@ -1,6 +1,7 @@
 package com.project.bank.infrastructure.exceptions;
 
 import com.project.bank.domain.exceptions.BankException;
+import com.project.bank.domain.exceptions.DomainExceptionsCatalog;
 import com.project.bank.domain.exceptions.ValidationExceptions;
 import com.project.bank.infrastructure.adapters.inbound.dto.BankErrorInstance;
 import com.project.bank.infrastructure.adapters.inbound.dto.BankErrorResponse;
@@ -18,7 +19,8 @@ public class GlobalExceptionsHandler {
 		Map.entry(InfrastructureExceptionsCatalog.ACCOUNT_NOT_FOUND.getCode(), HttpStatus.NOT_FOUND),
 		Map.entry(InfrastructureExceptionsCatalog.ACCOUNT_ALREADY_EXISTS.getCode(), HttpStatus.CONFLICT),
 		Map.entry(InfrastructureExceptionsCatalog.TRANSACTION_ALREADY_EXISTS.getCode(), HttpStatus.CONFLICT),
-		Map.entry(InfrastructureExceptionsCatalog.MISSING_MANDATORY_FIELD.getCode(), HttpStatus.BAD_REQUEST)
+		Map.entry(InfrastructureExceptionsCatalog.MISSING_MANDATORY_FIELD.getCode(), HttpStatus.BAD_REQUEST),
+		Map.entry(DomainExceptionsCatalog.TRANSACTION_FUNDS_EXCEPTION.getCode(), HttpStatus.BAD_REQUEST)
 	);
 
 	@ExceptionHandler({BankException.class})

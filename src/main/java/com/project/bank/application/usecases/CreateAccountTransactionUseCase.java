@@ -8,6 +8,7 @@ import com.project.bank.application.usecases.CreateAccountTransactionUseCase.Cre
 import com.project.bank.application.usecases.CreateAccountTransactionUseCase.CreateAccountTransactionUseCaseOutput;
 import com.project.bank.domain.bo.AccountBo;
 import com.project.bank.domain.bo.TransactionBo;
+import com.project.bank.domain.exceptions.DomainExceptionsCatalog;
 import com.project.bank.domain.model.TransactionType;
 import com.project.bank.domain.serviceports.AccountServicePort;
 import com.project.bank.domain.serviceports.TransactionServicePort;
@@ -35,7 +36,7 @@ public class CreateAccountTransactionUseCase
 
 		if (!newTransactionBo.getTransactionType().equals(TransactionType.DEPOSIT)) {
 			if (currentAccountBo.getBalance().compareTo(newTransactionBo.getAmount()) < 0) {
-				throw new RuntimeException("Cannot complete transaction. Insufficient funds");
+				throw DomainExceptionsCatalog.TRANSACTION_FUNDS_EXCEPTION.doThrow();
 			}
 		}
 

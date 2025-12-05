@@ -42,7 +42,19 @@ public class TransactionBo extends ValidateBo<TransactionBo> {
 				.build(),
 			Rule.<TransactionBo>builder()
 				.withName("T-VR002")
-				.withPrecondition(this::transactionIbanDestinationRestriction)
+				.withPrecondition(transaction -> Objects.nonNull(transaction.getTransactionType()))
+				.withAction(transaction -> {
+					if (this.transactionIbanDestinationRestriction(transaction)) {
+						return Optional.of(
+							DomainExceptionsCatalog.IBAN_DESTINATION_MANDATORY_FIELD_EXCEPTION.doThrow()
+						);
+					}
+					return Optional.empty();
+				})
+				.build(),
+			Rule.<TransactionBo>builder()
+				.withName("T-VR003")
+				.withPrecondition(transaction -> Objects.nonNull(transaction.getIbanDestination()))
 				.withAction(transaction -> {
 					if (!transaction.getIbanDestination().matches("^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$")) {
 						return Optional.of(
@@ -53,7 +65,7 @@ public class TransactionBo extends ValidateBo<TransactionBo> {
 				})
 				.build(),
 			Rule.<TransactionBo>builder()
-				.withName("T-VR003")
+				.withName("T-VR004")
 				.withPrecondition(transaction -> Objects.nonNull(transaction.getAmount()))
 				.withAction(transaction -> {
 					if (transaction.getAmount().compareTo(BigDecimal.ZERO) <= 0) {
@@ -71,6 +83,6 @@ public class TransactionBo extends ValidateBo<TransactionBo> {
 
 		return (transactionBo.getTransactionType().equals(TransactionType.TRANSFER)
 			|| transactionBo.getTransactionType().equals(TransactionType.PAYMENT)
-		) && Objects.nonNull(transactionBo.getIbanDestination());
+		) && Objects.isNull(transactionBo.getIbanDestination());
 	}
 }
