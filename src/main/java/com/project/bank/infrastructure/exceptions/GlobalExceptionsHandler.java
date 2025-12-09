@@ -49,7 +49,7 @@ public class GlobalExceptionsHandler {
 
 	private List<BankErrorInstance> generateErrorsInnerList(BankException exception) {
 
-		return exception.getPayload(ValidationExceptions.class).getExceptions().stream()
+		return exception.getValidationExceptions(ValidationExceptions.class).getExceptions().stream()
 			.map(this::buildBankErrorInstance)
 			.toList();
 	}

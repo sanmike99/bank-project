@@ -29,9 +29,9 @@ public class BankException extends RuntimeException {
 	}
 
 	@SuppressWarnings("unchecked")
-	public <T extends ValidationExceptions> T getPayload(final Class<T> type) {
+	public <T extends ValidationExceptions> T getValidationExceptions(final Class<T> type) {
 
-		return (T) validationExceptions;
+		return (T) this.validationExceptions;
 	}
 
 	public BankException log() {

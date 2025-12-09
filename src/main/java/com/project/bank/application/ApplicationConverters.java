@@ -57,9 +57,9 @@ public class ApplicationConverters {
 			.withAddress(userBo.getAddress())
 			.withCountry(userBo.getCountry())
 			.withIban(accountBo.getIban())
-			.withUsername(accountBo.getUsername())
 			.withHolderName(accountBo.getHolderName())
 			.withBalance(accountBo.getBalance())
+			.withCurrency(accountBo.getCurrency())
 			.build();
 	}
 
