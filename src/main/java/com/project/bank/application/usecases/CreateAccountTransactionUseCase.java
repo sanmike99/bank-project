@@ -29,7 +29,7 @@ public class CreateAccountTransactionUseCase
 	public CompletableFuture<CreateAccountTransactionUseCaseOutput> execute(
 		final CreateAccountTransactionUseCaseInput input) {
 
-		TransactionBo newTransactionBo = ApplicationConverters.to().transactionBoBuilderFrom(input).build();
+		TransactionBo newTransactionBo = ApplicationConverters.to().transactionBoFrom(input);
 		newTransactionBo.validate().throwExceptions();
 
 		AccountBo currentAccountBo = accountServicePort.getAccount(newTransactionBo.getIbanSource());
@@ -98,8 +98,7 @@ public class CreateAccountTransactionUseCase
 			transactionType, newTransactionBo.getAmount())
 		);
 
-		return ApplicationConverters.to().createAccountTransactionUseCaseOutputBuilderFrom(accountBo, transactionBo)
-			.build();
+		return ApplicationConverters.to().createAccountTransactionUseCaseOutputFrom(accountBo, transactionBo);
 
 	}
 

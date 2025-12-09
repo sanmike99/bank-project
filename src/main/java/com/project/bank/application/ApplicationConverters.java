@@ -2,13 +2,14 @@ package com.project.bank.application;
 
 import com.project.bank.application.usecases.CreateAccountTransactionUseCase.CreateAccountTransactionUseCaseInput;
 import com.project.bank.application.usecases.CreateAccountTransactionUseCase.CreateAccountTransactionUseCaseOutput;
-import com.project.bank.application.usecases.CreateAccountTransactionUseCase.CreateAccountTransactionUseCaseOutput.CreateAccountTransactionUseCaseOutputBuilder;
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseInput;
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseOutput;
+import com.project.bank.application.usecases.GetAccountTransactionUseCase.GetAccountTransactionUseCaseInput;
+import com.project.bank.application.usecases.GetAccountTransactionUseCase.GetAccountTransactionUseCaseOutput;
 import com.project.bank.domain.bo.AccountBo;
 import com.project.bank.domain.bo.TransactionBo;
-import com.project.bank.domain.bo.TransactionBo.TransactionBoBuilder;
 import com.project.bank.domain.bo.UserBo;
+import java.util.List;
 
 public class ApplicationConverters {
 
@@ -33,6 +34,13 @@ public class ApplicationConverters {
 			.build();
 	}
 
+	public AccountBo accountBoFrom(GetAccountTransactionUseCaseInput input) {
+
+		return AccountBo.builder()
+			.withIban(input.iban())
+			.build();
+	}
+
 	public UserBo userBoFrom(CreateUserAccountUseCaseInput input) {
 
 		return UserBo.builder()
@@ -46,7 +54,7 @@ public class ApplicationConverters {
 			.build();
 	}
 
-	public CreateUserAccountUseCaseOutput CreateUserAccountUseCaseOutputFrom(UserBo userBo, AccountBo accountBo) {
+	public CreateUserAccountUseCaseOutput createUserAccountUseCaseOutputFrom(UserBo userBo, AccountBo accountBo) {
 
 		return CreateUserAccountUseCaseOutput.builder()
 			.withDni(userBo.getDni())
@@ -63,7 +71,7 @@ public class ApplicationConverters {
 			.build();
 	}
 
-	public TransactionBoBuilder transactionBoBuilderFrom(final CreateAccountTransactionUseCaseInput input) {
+	public TransactionBo transactionBoFrom(final CreateAccountTransactionUseCaseInput input) {
 
 		return TransactionBo.builder()
 			.withTransactionCode(input.transactionCode())
@@ -73,10 +81,11 @@ public class ApplicationConverters {
 			.withTransactionDate(input.transactionDate())
 			.withDescription(input.description())
 			.withTransactionType(input.transactionType())
-			.withIbanDestination(input.ibanDestination());
+			.withIbanDestination(input.ibanDestination())
+			.build();
 	}
 
-	public CreateAccountTransactionUseCaseOutputBuilder createAccountTransactionUseCaseOutputBuilderFrom(
+	public CreateAccountTransactionUseCaseOutput createAccountTransactionUseCaseOutputFrom(
 		final AccountBo accountBo, final TransactionBo transactionBo) {
 
 		return CreateAccountTransactionUseCaseOutput.builder()
@@ -87,6 +96,7 @@ public class ApplicationConverters {
 			.withTransactionDate(transactionBo.getTransactionDate())
 			.withDescription(transactionBo.getDescription())
 			.withTransactionType(transactionBo.getTransactionType())
-			.withIbanDestination(transactionBo.getIbanDestination());
+			.withIbanDestination(transactionBo.getIbanDestination())
+			.build();
 	}
 }
