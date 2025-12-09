@@ -99,4 +99,14 @@ public class ApplicationConverters {
 			.withIbanDestination(transactionBo.getIbanDestination())
 			.build();
 	}
+
+	public GetAccountTransactionUseCaseOutput getAccountTransactionUseCaseOutputFrom(
+		final AccountBo accountBo, final List<TransactionBo> transactionBos) {
+
+		return GetAccountTransactionUseCaseOutput.builder()
+			.withIban(accountBo.getIban())
+			.withUsername(accountBo.getUsername())
+			.withBalance(accountBo.getBalance())
+			.withTransactions(transactionBos).build();
+	}
 }

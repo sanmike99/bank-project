@@ -1,10 +1,12 @@
 package com.project.bank.application.usecases;
 
+import com.project.bank.application.ApplicationConverters;
 import com.project.bank.application.usecaseports.UseCase;
 import com.project.bank.application.usecaseports.UseCaseInput;
 import com.project.bank.application.usecaseports.UseCaseOutput;
 import com.project.bank.application.usecases.GetAccountTransactionUseCase.GetAccountTransactionUseCaseInput;
 import com.project.bank.application.usecases.GetAccountTransactionUseCase.GetAccountTransactionUseCaseOutput;
+import com.project.bank.domain.bo.AccountBo;
 import com.project.bank.domain.bo.TransactionBo;
 import com.project.bank.domain.serviceports.AccountServicePort;
 import com.project.bank.domain.serviceports.TransactionServicePort;
@@ -25,8 +27,14 @@ public class GetAccountTransactionUseCase implements
 	public CompletableFuture<GetAccountTransactionUseCaseOutput> execute(
 		final GetAccountTransactionUseCaseInput input) {
 
+		AccountBo inputAccountBo = ApplicationConverters.to().accountBoFrom(input);
+		inputAccountBo.validate().throwExceptions();
+
+		AccountBo accountBo = accountServicePort.getAccount(inputAccountBo.getIban());
+		List<TransactionBo> transactions = transactionServicePort.getTransactionList(accountBo.getIban());
+
 		return CompletableFuture.completedFuture(
-			null
+			ApplicationConverters.to().getAccountTransactionUseCaseOutputFrom(accountBo, transactions)
 		);
 	}
 
