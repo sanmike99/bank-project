@@ -1,11 +1,14 @@
 package com.project.bank.infrastructure.adapters;
 
 import com.project.bank.domain.DomainMother.AccountBoTestValues;
+import com.project.bank.domain.DomainMother.TransactionBoTestValues;
 import com.project.bank.domain.DomainMother.UserBoTestValues;
 import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto;
 import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto.UserAccountDtoBuilder;
 import com.project.bank.infrastructure.adapters.outbound.persistence.entities.AccountEntity;
 import com.project.bank.infrastructure.adapters.outbound.persistence.entities.AccountEntity.AccountEntityBuilder;
+import com.project.bank.infrastructure.adapters.outbound.persistence.entities.TransactionEntity;
+import com.project.bank.infrastructure.adapters.outbound.persistence.entities.TransactionEntity.TransactionEntityBuilder;
 import com.project.bank.infrastructure.adapters.outbound.persistence.entities.UserEntity;
 import com.project.bank.infrastructure.adapters.outbound.persistence.entities.UserEntity.UserEntityBuilder;
 
@@ -59,5 +62,18 @@ public class InfrastructureMother {
 			.withHolderName(AccountBoTestValues.TEST_HOLDERNAME)
 			.withBalance(AccountBoTestValues.TEST_BALANCE)
 			.withCurrency(AccountBoTestValues.TEST_CURRENCY);
+	}
+
+	public TransactionEntityBuilder transactionEntityBuilder() {
+
+		return TransactionEntity.builder()
+			.withTransactionCode(TransactionBoTestValues.TEST_TRANSACTION_CODE)
+			.withIbanSource(TransactionBoTestValues.TEST_IBAN_SOURCE)
+			.withAmount(TransactionBoTestValues.TEST_AMOUNT)
+			.withCurrency(TransactionBoTestValues.TEST_CURRENCY)
+			.withTransactionDate(TransactionBoTestValues.TEST_TRANSACTION_DATE)
+			.withDescription(TransactionBoTestValues.TEST_DESCRIPTION)
+			.withTransactionType(TransactionBoTestValues.TEST_TRANSACTION_TYPE)
+			.withIbanDestination(TransactionBoTestValues.TEST_IBAN_DESTINATION);
 	}
 }
