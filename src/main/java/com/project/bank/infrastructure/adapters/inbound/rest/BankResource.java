@@ -8,11 +8,13 @@ import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUser
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseOutput;
 import com.project.bank.infrastructure.adapters.inbound.api.BankResourceApi;
 import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionDto;
+import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionListDto;
 import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto;
 import com.project.bank.infrastructure.adapters.inbound.validators.MandatoryValidationRules;
 import com.project.bank.infrastructure.adapters.inbound.validators.Validator;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -67,5 +69,16 @@ public class BankResource implements BankResourceApi {
 			.createAccountTransactionUseCaseInputFrom(newAccountTransactionDto);
 		CreateAccountTransactionUseCaseOutput output = createAccountTransactionUseCase.execute(input).join();
 		return DtoConverters.to().accountTransactionDtoFrom(output);
+	}
+
+	@Override
+	@GetMapping(
+		path = "/accounts/{accountIban}",
+		produces = {"application/json"},
+		consumes = {"application/json"})
+	@ResponseStatus(HttpStatus.OK)
+	public AccountTransactionListDto getAccountTransactionList(final String accountIban) {
+
+		return null;
 	}
 }

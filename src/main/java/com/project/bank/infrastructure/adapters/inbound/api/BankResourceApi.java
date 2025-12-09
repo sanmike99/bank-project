@@ -1,6 +1,7 @@
 package com.project.bank.infrastructure.adapters.inbound.api;
 
 import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionDto;
+import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionListDto;
 import com.project.bank.infrastructure.adapters.inbound.dto.BankErrorResponse;
 import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto;
 import io.swagger.v3.oas.annotations.Operation;
@@ -28,7 +29,7 @@ public interface BankResourceApi {
 	)
 	UserAccountDto createUserAccount(
 		@Parameter(name = "newUserAccountDto",
-			description = "Receives the requested fields of a new **User Account**. This fields will be checked for "
+			description = "Receives the requested fields of a new **User Account**. This fields will be checked "
 				+ "for existence, if mandatory, and validation rules before persisted.") UserAccountDto newUserAccountDto);
 
 	@Operation(
@@ -47,7 +48,35 @@ public interface BankResourceApi {
 	AccountTransactionDto createAccountTransaction(
 		@Parameter(name = "newAccountTransactionDto",
 			description = "Receives the requested fields of a new **Account Transaction**. This fields will be "
-				+ "checked for for existence, if mandatory, and validation rules before persisted.")
+				+ "checked for existence, if mandatory, and validation rules before persisted.")
 		AccountTransactionDto newAccountTransactionDto);
+
+	@Operation(
+		operationId = "getAccountTransaction",
+		summary = "Get teh Transactions from an Account  with the data requested",
+		description = "This endpoint is used to get a list of **Account Transactions** from "
+			+ "mandatory Iban field, which also has validations. By now, fields **Iban** must be not null and "
+			+ "accomplish the correct patter",
+		responses = {
+			@ApiResponse(responseCode = "200", description = "Got **Account Transactions** successfully.",
+				content = {
+					@Content(mediaType = "application/json", schema = @Schema(implementation = AccountTransactionListDto.class))
+				}),
+			@ApiResponse(responseCode = "206", description = "Got partially the **Account Transactions**. There are "
+				+ "no transactions associated to the account yet",
+				content = {
+					@Content(mediaType = "application/json", schema = @Schema(implementation = AccountTransactionListDto.class))
+				}),
+			@ApiResponse(responseCode = "404", description = "The User Account not exists.", content = {
+				@Content(mediaType = "application/json", schema = @Schema(implementation = BankErrorResponse.class))
+			}),
+		}
+	)
+	AccountTransactionListDto getAccountTransactionList(
+		@Parameter(name = "getAccountTransactionsFromIban",
+			description = "Receives the requested Iban field of an existing **Account** in order to get this account "
+				+ "**Transactions**. This field will be checked for existence, if mandatory, and validation rules "
+				+ "before being searched in the repository.")
+		String accountIban);
 
 }
