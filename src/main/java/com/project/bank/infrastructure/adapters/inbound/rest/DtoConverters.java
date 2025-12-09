@@ -4,8 +4,12 @@ import com.project.bank.application.usecases.CreateAccountTransactionUseCase.Cre
 import com.project.bank.application.usecases.CreateAccountTransactionUseCase.CreateAccountTransactionUseCaseOutput;
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseInput;
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseOutput;
+import com.project.bank.application.usecases.GetAccountTransactionUseCase.GetAccountTransactionUseCaseOutput;
+import com.project.bank.domain.bo.TransactionBo;
 import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionDto;
+import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionListDto;
 import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto;
+import java.util.List;
 
 public class DtoConverters {
 
@@ -80,5 +84,33 @@ public class DtoConverters {
 			.withTransactionType(output.transactionType())
 			.withIbanDestination(output.ibanDestination())
 			.build();
+	}
+
+	public AccountTransactionListDto accountTransactionListDtoFrom(GetAccountTransactionUseCaseOutput output) {
+
+		return AccountTransactionListDto.builder()
+			.withIban(output.iban())
+			.withUserName(output.username())
+			.withBalance(output.balance())
+			.withTransactions(
+				this.toAccountTransactionDtoList(output.transactions())
+			)
+			.build();
+	}
+
+	private List<AccountTransactionDto> toAccountTransactionDtoList(List<TransactionBo> transactionBos) {
+
+		return transactionBos.stream().map(
+			transaction -> AccountTransactionDto.builder()
+				.withTransactionCode(transaction.getTransactionCode())
+				.withIbanSource(transaction.getIbanSource())
+				.withAmount(transaction.getAmount())
+				.withCurrency(transaction.getCurrency())
+				.withTransactionDate(transaction.getTransactionDate())
+				.withDescription(transaction.getDescription())
+				.withTransactionType(transaction.getTransactionType())
+				.withIbanDestination(transaction.getIbanDestination())
+				.build()
+		).toList();
 	}
 }

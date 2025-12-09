@@ -6,6 +6,9 @@ import com.project.bank.application.usecases.CreateAccountTransactionUseCase.Cre
 import com.project.bank.application.usecases.CreateUserAccountUseCase;
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseInput;
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseOutput;
+import com.project.bank.application.usecases.GetAccountTransactionUseCase;
+import com.project.bank.application.usecases.GetAccountTransactionUseCase.GetAccountTransactionUseCaseInput;
+import com.project.bank.application.usecases.GetAccountTransactionUseCase.GetAccountTransactionUseCaseOutput;
 import com.project.bank.infrastructure.adapters.inbound.api.BankResourceApi;
 import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionDto;
 import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionListDto;
@@ -27,12 +30,15 @@ public class BankResource implements BankResourceApi {
 
 	private final CreateUserAccountUseCase createUserAccountUseCase;
 	private final CreateAccountTransactionUseCase createAccountTransactionUseCase;
+	private final GetAccountTransactionUseCase getAccountTransactionUseCase;
 
 	public BankResource(final CreateUserAccountUseCase createUserAccountUseCase,
-						final CreateAccountTransactionUseCase createAccountTransactionUseCase) {
+						final CreateAccountTransactionUseCase createAccountTransactionUseCase,
+						final GetAccountTransactionUseCase getAccountTransactionUseCase) {
 
 		this.createUserAccountUseCase = createUserAccountUseCase;
 		this.createAccountTransactionUseCase = createAccountTransactionUseCase;
+		this.getAccountTransactionUseCase = getAccountTransactionUseCase;
 	}
 
 	@Override
@@ -79,6 +85,10 @@ public class BankResource implements BankResourceApi {
 	@ResponseStatus(HttpStatus.OK)
 	public AccountTransactionListDto getAccountTransactionList(final String accountIban) {
 
-		return null;
+		GetAccountTransactionUseCaseOutput output = getAccountTransactionUseCase.execute(
+			GetAccountTransactionUseCaseInput.builder().withIban(accountIban).build()
+		).join();
+
+		return DtoConverters.to().accountTransactionListDtoFrom(output);
 	}
 }
