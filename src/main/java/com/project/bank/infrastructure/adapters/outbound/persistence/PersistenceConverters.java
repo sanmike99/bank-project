@@ -2,11 +2,9 @@ package com.project.bank.infrastructure.adapters.outbound.persistence;
 
 import com.project.bank.domain.bo.AccountBo;
 import com.project.bank.domain.bo.TransactionBo;
-import com.project.bank.domain.bo.TransactionBo.TransactionBoBuilder;
 import com.project.bank.domain.bo.UserBo;
 import com.project.bank.infrastructure.adapters.outbound.persistence.entities.AccountEntity;
 import com.project.bank.infrastructure.adapters.outbound.persistence.entities.TransactionEntity;
-import com.project.bank.infrastructure.adapters.outbound.persistence.entities.TransactionEntity.TransactionEntityBuilder;
 import com.project.bank.infrastructure.adapters.outbound.persistence.entities.UserEntity;
 
 public class PersistenceConverters {
@@ -72,7 +70,7 @@ public class PersistenceConverters {
 			.build();
 	}
 
-	public TransactionEntityBuilder transactionEntityBuilderFrom(TransactionBo transactionBo) {
+	public TransactionEntity transactionEntityFrom(TransactionBo transactionBo) {
 
 		return TransactionEntity.builder()
 			.withTransactionCode(transactionBo.getTransactionCode())
@@ -82,10 +80,11 @@ public class PersistenceConverters {
 			.withTransactionDate(transactionBo.getTransactionDate())
 			.withDescription(transactionBo.getDescription())
 			.withTransactionType(transactionBo.getTransactionType())
-			.withIbanDestination(transactionBo.getIbanDestination());
+			.withIbanDestination(transactionBo.getIbanDestination())
+			.build();
 	}
 
-	public TransactionBoBuilder transactionBoBuilderFrom(TransactionEntity transactionEntity) {
+	public TransactionBo transactionBoFrom(TransactionEntity transactionEntity) {
 
 		return TransactionBo.builder()
 			.withTransactionCode(transactionEntity.getTransactionCode())
@@ -95,6 +94,7 @@ public class PersistenceConverters {
 			.withTransactionDate(transactionEntity.getTransactionDate())
 			.withDescription(transactionEntity.getDescription())
 			.withTransactionType(transactionEntity.getTransactionType())
-			.withIbanDestination(transactionEntity.getIbanDestination());
+			.withIbanDestination(transactionEntity.getIbanDestination())
+			.build();
 	}
 }
