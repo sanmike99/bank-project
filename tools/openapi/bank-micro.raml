@@ -1,0 +1,421 @@
+#%RAML 1.0
+title: Bank Api
+version: v1
+baseUri: http://localhost:8080
+
+types:
+  BankErrorInstance:
+    type: object
+    description: Response for a single error.
+    properties:
+      code: string
+      message: string
+      field?: string
+      value?: string
+    examples:
+      simple:
+        code: "ACCOUNT_NOT_FOUND"
+        message: "Account with IBAN ES1112223334445556667778 not found."
+      compound:
+        code: "MISSING_MANDATORY_FIELD"
+        message: "Field Iban cannot be empty."
+        field: "IbanSource"
+        value: ""
+
+  BankErrorResponse:
+    type: object
+    description: Response in case of error with a list of errors detected. On validations the list of errors may have more than one entry.
+    properties:
+      errors:
+        type: BankErrorInstance[]
+    examples:
+      single:
+        - code: "MISSING_MANDATORY_FIELD"
+          message: "Field Iban cannot be empty."
+          field: "ibanSource"
+          value: ""
+      multiple:
+        - code: "MISSING_MANDATORY_FIELD"
+          message: "Field Transaction Type cannot be empty."
+          field: "transactionType"
+          value: ""
+        - code: "MISSING_MANDATORY_FIELD"
+          message: "Field Iban cannot be empty."
+          field: "ibanDestination"
+          value: ""
+
+  TransactionType:
+    type: string
+    description: Defines the operation type of a transaction.
+    enum: [ DEPOSIT, WITHDRAWAL, TRANSFER, PAYMENT ]
+
+  UserAccountDto:
+    type: object
+    description: |
+      Defines the structure and format of a user account data. This structure is compound by user data and account data.
+      This structure has mandatory fields such as dni, iban and balance.
+    properties:
+      dni: string
+      username?: string
+      password?: string
+      email?: string
+      phone?: string
+      address?: string
+      country?: string
+      iban: string
+      holderName?: string
+      balance:
+        type: number
+        format: double
+      currency?: string
+    examples:
+      simple:
+        dni: "12345678A"
+        iban: "ES7620770024003102575766"
+        balance: 1500.00
+      compound:
+        dni: "87654321B"
+        username: "jdoe"
+        password: "securePass123"
+        email: "jdoe@example.com"
+        phone: "+34 600123456"
+        address: "Calle Mayor 10, Madrid"
+        country: "Spain"
+        iban: "ES9121000418450200051332"
+        holderName: "John Doe"
+        balance: 2500.50
+        currency: "EUR"
+
+  AccountTransactionDto:
+    type: object
+    description: |
+      Defines the structure and format of a account transaction data. This structure is compound by account data and transaction data.
+      This structure has mandatory fields such as transactionCode, ibanSource, amount, transactionDate and transactionType.
+    properties:
+      transactionCode: string
+      ibanSource: string
+      amount:
+        type: number
+        format: double
+      currency?: string
+      transactionDate: datetime
+      description?: string
+      transactionType: TransactionType
+      ibanDestination?: string
+    examples:
+      simple:
+        transactionCode: "DEP-20251204-0001"
+        ibanSource: "ES9121000418450200051332"
+        amount: 150.00
+        transactionDate: "2025-12-04T15:37:00Z"
+        transactionType: DEPOSIT
+      compound:
+        transactionCode: "TRF-20251204-0001"
+        ibanSource: "ES9121000418450200051332"
+        amount: 2500.50
+        currency: "EUR"
+        transactionDate: "2025-12-05T10:00:00Z"
+        description: "Transfer to savings account"
+        transactionType: TRANSFER
+        ibanDestination: "ES7620770024003102575766"
+
+  AccountTransactionListDto:
+    type: object
+    description: Defines the structure and format of a account transaction list data. This structure is compound by account data and transaction list data.
+      This structure is used as a response and has not null or empty such as iban, userName, balance. The transaction list data might be empty.
+    properties:
+      iban: string
+      userName: string
+      balance:
+        type: number
+        format: double
+      transactions: AccountTransactionDto[]
+    examples:
+      simple:
+        iban: "ES7620770024003102575766"
+        userName: "jdoe"
+        balance: 1500.00
+        transactions: [ ]
+      compound:
+        iban: "ES9121000418450200051332"
+        userName: "asmith"
+        balance: 2500.50
+        transactions:
+          - transactionCode: "DEP-20251204-0001"
+            ibanSource: "ES9121000418450200051332"
+            amount: 150.00
+            transactionDate: "2025-12-04T15:37:00Z"
+            transactionType: DEPOSIT
+          - transactionCode: "TRF-20251204-0001"
+            ibanSource: "ES9121000418450200051332"
+            amount: 2500.50
+            currency: "EUR"
+            transactionDate: "2025-12-05T10:00:00Z"
+            description: "Transfer to savings account"
+            transactionType: TRANSFER
+            ibanDestination: "ES7620770024003102575766"
+
+/v1/bank/accounts:
+  post:
+    displayName: createUserAccount
+    description: |
+      Create a new User and create a new Account associated to the user.
+      This endpoint checks if the User not exists, in this case it creates a new User. Otherwise, returns the existing User.
+      This endpoint checks if the Account not exists, in this case it creates a new Account. Otherwise, returns an exception.
+    body:
+      application/json:
+        type: UserAccountDto
+        example:
+          dni: "87654321B"
+          username: "jdoe"
+          password: "securePass123"
+          email: "jdoe@example.com"
+          phone: "+34 600123456"
+          address: "Calle Mayor 10, Madrid"
+          country: "Spain"
+          iban: "ES9121000418450200051332"
+          holderName: "John Doe"
+          balance: 2500.50
+          currency: "EUR"
+    responses:
+      201:
+        description: Successfully create a new User and new Account.
+        body:
+          application/json:
+            type: UserAccountDto
+            example:
+              dni: "87654321B"
+              username: "jdoe"
+              password: "securePass123"
+              email: "jdoe@example.com"
+              phone: "+34 600123456"
+              address: "Calle Mayor 10, Madrid"
+              country: "Spain"
+              iban: "ES9121000418450200051332"
+              holderName: "John Doe"
+              balance: 2500.50
+              currency: "EUR"
+      400:
+        description: |
+          Incorrect request. The provided data is incorrect or incomplete. The response will be a BankErrorResponse,
+          including a BankErrorInstance for each field that failed existence or validation.
+        body:
+          application/json:
+            type: BankErrorResponse
+            examples:
+              DniFieldMissing:
+                errors:
+                  - code: "MISSING_MANDATORY_FIELD"
+                    message: "Field DNI cannot be empty."
+              IbanFieldMissing:
+                errors:
+                  - code: "MISSING_MANDATORY_FIELD"
+                    message: "Field IBAN cannot be empty."
+              BalanceFieldMissing:
+                errors:
+                  - code: "MISSING_MANDATORY_FIELD"
+                    message: "Field BALANCE cannot be empty."
+              DniFieldInvalidFormat:
+                errors:
+                  - code: "INVALID_FIELD_FORMAT"
+                    message: "Dni incorrect format. Must have 8 digits and one letter."
+              IbanFieldInvalidFormat:
+                errors:
+                  - code: "INVALID_FIELD_FORMAT"
+                    message: "The iban must have the correct pattern."
+              BalanceFieldInvalidFormat:
+                errors:
+                  - code: "INVALID_FIELD_FORMAT"
+                    message: "Balance can't be negative."
+      409:
+        description: Conflict with the creation request. The provided Account data already exists in the repository.
+        body:
+          application/json:
+            type: BankErrorResponse
+            examples:
+              AccountAlreadyExists:
+                errors:
+                  - code: "ACCOUNT_ALREADY_EXISTS"
+                    message: "Account with IBAN ES9121000418450200051332 already exists on database."
+                    field: "Iban"
+                    value: "ES9121000418450200051332"
+
+/v1/bank/transactions:
+  post:
+    displayName: createAccountTransaction
+    description: |
+      Create a new Account and create a new Transaction associated to the account.
+      This endpoint checks if the source Account not exists, in this case it returns an exception.
+      This endpoint checks if the Transaction not exists, in this case it creates a new Transaction. Otherwise, returns an exception.
+      This endpoint will update the accounts involved in the operations.
+        - In case of TransactionType equals to DEPOSIT or WITHDRAW, it will update source account (ibanSource).
+        - In case of TransactionType equals to TRANSFER or PAYMENT, it will update source account (ibanSource) and destination account (ibanDestination).
+        - In case of TransactionType equals to TRANSFER or PAYMENT, it will check if destination Account not exists, in this case it returns an exception.
+    body:
+      application/json:
+        type: AccountTransactionDto
+        example:
+          transactionCode: "TRF-20251204-0001"
+          ibanSource: "ES9121000418450200051332"
+          amount: 2500.50
+          currency: "EUR"
+          transactionDate: "2025-12-05T10:00:00Z"
+          description: "Transfer to savings account"
+          transactionType: TRANSFER
+          ibanDestination: "ES7620770024003102575766"
+    responses:
+      201:
+        description: Successfully create a new Transaction associated to an existing Account.
+        body:
+          application/json:
+            type: AccountTransactionDto
+            example:
+              transactionCode: "TRF-20251204-0001"
+              ibanSource: "ES9121000418450200051332"
+              amount: 2500.50
+              currency: "EUR"
+              transactionDate: "2025-12-05T10:00:00Z"
+              description: "Transfer to savings account"
+              transactionType: TRANSFER
+              ibanDestination: "ES7620770024003102575766"
+      400:
+        description: |
+          Incorrect request. The provided data is incorrect or incomplete. The response will be a BankErrorResponse,
+          including a BankErrorInstance for each field that failed existence or validation.
+        body:
+          application/json:
+            type: BankErrorResponse
+            examples:
+              TransactionCodeFieldMissing:
+                errors:
+                  - code: "MISSING_MANDATORY_FIELD"
+                    message: "Field TRANSACTION_CODE cannot be empty."
+              IbanSourceFieldMissing:
+                errors:
+                  - code: "MISSING_MANDATORY_FIELD"
+                    message: "Field IBAN_SOURCE cannot be empty."
+              AmountFieldMissing:
+                errors:
+                  - code: "MISSING_MANDATORY_FIELD"
+                    message: "Field AMOUNT cannot be empty."
+              TransactionDateFieldMissing:
+                errors:
+                  - code: "MISSING_MANDATORY_FIELD"
+                    message: "Field TRANSACTION_DATE cannot be empty."
+              TransactionTypeFieldMissing:
+                errors:
+                  - code: "MISSING_MANDATORY_FIELD"
+                    message: "Field TRANSACTION_TYPE cannot be empty."
+              IbanDestinationFieldMissing:
+                errors:
+                  - code: "MISSING_MANDATORY_FIELD"
+                    message: "IBAN DESTINATION is required when TRANSFER or PAYMENT operation."
+              IbanSourceInvalidFormat:
+                errors:
+                  - code: "INVALID_FIELD_FORMAT"
+                    message: "The SOURCE iban must have the correct pattern."
+              IbanDestinationFieldInvalidFormat:
+                errors:
+                  - code: "INVALID_FIELD_FORMAT"
+                    message: "The DESTINATION iban must have the correct pattern."
+              AmountFieldInvalidFormat:
+                errors:
+                  - code: "INVALID_FIELD_FORMAT"
+                    message: "The operation amount must be greater than 0."
+                    field: "Amount"
+                    value: "-100"
+              TransactionFundsException:
+                errors:
+                  - code: "TRANSACTION_FUNDS_EXCEPTION"
+                    message: "Cannot complete transaction. Insufficient funds."
+                    field: "Amount"
+                    value: "100000"
+      404:
+        description: The provided source or destination iban Account not exists in the repository.
+        body:
+          application/json:
+            type: BankErrorResponse
+            examples:
+              SourceAccountNotFound:
+                errors:
+                  - code: "ACCOUNT_NOT_FOUND"
+                    message: "Account with IBAN ES9121000418450200051332 not found."
+                    field: "Iban"
+                    value: "ES9121000418450200051332"
+              DestinationAccountNotFound:
+                errors:
+                  - code: "ACCOUNT_NOT_FOUND"
+                    message: "Account with IBAN ES9121000418450200051332 not found."
+                    field: "Iban"
+                    value: "ES9121000418450200051332"
+      409:
+        description: Conflict with the creation request. The provided Transaction data already exists in the repository.
+        body:
+          application/json:
+            type: BankErrorResponse
+            examples:
+              AccountAlreadyExists:
+                errors:
+                  - code: "TRANSACTION_ALREADY_EXISTS"
+                    message: "Transaction code already exists."
+
+/v1/bank/accounts/{iban}:
+  uriParameters:
+    iban:
+      type: string
+      description: Iban Account to get the Transactions from
+      examples: "ES9121000418450200051332"
+  get:
+    displayName: getAccountTransactionList
+    description: |
+      Get the Transaction list associated to an Account.
+      This endpoint checks if the Account not exists, in this case it returns an exception. Otherwise, search for the 
+      Transactions associated to that Account iban.
+    responses:
+      200:
+        description: Successfully create a new User and new Account.
+        body:
+          application/json:
+            type: AccountTransactionListDto
+            example:
+              iban: "ES9121000418450200051332"
+              userName: "asmith"
+              balance: 2500.50
+              transactions:
+                - transactionCode: "DEP-20251204-0001"
+                  ibanSource: "ES9121000418450200051332"
+                  amount: 150.00
+                  transactionDate: "2025-12-04T15:37:00Z"
+                  transactionType: DEPOSIT
+                - transactionCode: "TRF-20251204-0001"
+                  ibanSource: "ES9121000418450200051332"
+                  amount: 2500.50
+                  currency: "EUR"
+                  transactionDate: "2025-12-05T10:00:00Z"
+                  description: "Transfer to savings account"
+                  transactionType: TRANSFER
+                  ibanDestination: "ES7620770024003102575766"
+      400:
+        description: |
+          Incorrect request. The provided data is incorrect or incomplete. The response will be a BankErrorResponse,
+          including a BankErrorInstance for each field that failed existence or validation.
+        body:
+          application/json:
+            type: BankErrorResponse
+            examples:
+              IbanFieldInvalidFormat:
+                errors:
+                  - code: "INVALID_FIELD_FORMAT"
+                    message: "The iban must have the correct pattern."
+      404:
+        description: The provided iban Account not exists in the repository.
+        body:
+          application/json:
+            type: BankErrorResponse
+            examples:
+              ibanAccountNotFound:
+                errors:
+                  - code: "ACCOUNT_NOT_FOUND"
+                    message: "Account with IBAN ES9121000418450200051332 not found."
+                    field: "Iban"
+                    value: "ES9121000418450200051332"
