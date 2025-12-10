@@ -3,6 +3,10 @@ package com.project.bank.infrastructure.adapters;
 import com.project.bank.domain.DomainMother.AccountBoTestValues;
 import com.project.bank.domain.DomainMother.TransactionBoTestValues;
 import com.project.bank.domain.DomainMother.UserBoTestValues;
+import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionDto;
+import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionDto.AccountTransactionDtoBuilder;
+import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionListDto;
+import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionListDto.AccountTransactionListDtoBuilder;
 import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto;
 import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto.UserAccountDtoBuilder;
 import com.project.bank.infrastructure.adapters.outbound.persistence.entities.AccountEntity;
@@ -11,6 +15,7 @@ import com.project.bank.infrastructure.adapters.outbound.persistence.entities.Tr
 import com.project.bank.infrastructure.adapters.outbound.persistence.entities.TransactionEntity.TransactionEntityBuilder;
 import com.project.bank.infrastructure.adapters.outbound.persistence.entities.UserEntity;
 import com.project.bank.infrastructure.adapters.outbound.persistence.entities.UserEntity.UserEntityBuilder;
+import java.util.List;
 
 public class InfrastructureMother {
 
@@ -75,5 +80,29 @@ public class InfrastructureMother {
 			.withDescription(TransactionBoTestValues.TEST_DESCRIPTION)
 			.withTransactionType(TransactionBoTestValues.TEST_TRANSACTION_TYPE)
 			.withIbanDestination(TransactionBoTestValues.TEST_IBAN_DESTINATION);
+	}
+
+	public AccountTransactionDtoBuilder accountTransactionDtoBuilder() {
+
+		return AccountTransactionDto.builder()
+			.withTransactionCode(TransactionBoTestValues.TEST_TRANSACTION_CODE)
+			.withIbanSource(TransactionBoTestValues.TEST_IBAN_SOURCE)
+			.withAmount(TransactionBoTestValues.TEST_AMOUNT)
+			.withCurrency(TransactionBoTestValues.TEST_CURRENCY)
+			.withTransactionDate(TransactionBoTestValues.TEST_TRANSACTION_DATE)
+			.withDescription(TransactionBoTestValues.TEST_DESCRIPTION)
+			.withTransactionType(TransactionBoTestValues.TEST_TRANSACTION_TYPE)
+			.withIbanDestination(TransactionBoTestValues.TEST_IBAN_DESTINATION);
+	}
+
+	public AccountTransactionListDtoBuilder accountTransactionListDtoBuilder() {
+
+		return AccountTransactionListDto.builder()
+			.withIban(AccountBoTestValues.TEST_IBAN)
+			.withUserName(AccountBoTestValues.TEST_USERNAME)
+			.withBalance(AccountBoTestValues.TEST_BALANCE)
+			.withTransactions(
+				List.of(this.accountTransactionDtoBuilder().build())
+			);
 	}
 }
