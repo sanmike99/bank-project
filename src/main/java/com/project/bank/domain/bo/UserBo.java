@@ -1,5 +1,6 @@
 package com.project.bank.domain.bo;
 
+import com.project.bank.domain.DomainConstants;
 import com.project.bank.domain.exceptions.DomainExceptionsCatalog;
 import com.project.bank.domain.rules.Rule;
 import java.util.List;
@@ -28,7 +29,7 @@ public class UserBo extends ValidateBo<UserBo> {
 				.withName("U-VR001")
 				.withPrecondition(user -> Objects.nonNull(user.getDni()))
 				.withAction(user -> {
-					if (!user.getDni().matches("\\d{8}[A-Z]$")) {
+					if (!user.getDni().matches(DomainConstants.DNI_FIELD_PATTERN)) {
 						return Optional.of(
 							DomainExceptionsCatalog.DNI_FIELD_EXCEPTION.doThrow()
 						);

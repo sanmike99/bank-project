@@ -1,5 +1,6 @@
 package com.project.bank.domain.bo;
 
+import com.project.bank.domain.DomainConstants;
 import com.project.bank.domain.exceptions.DomainExceptionsCatalog;
 import com.project.bank.domain.rules.Rule;
 import java.math.BigDecimal;
@@ -28,9 +29,9 @@ public class AccountBo extends ValidateBo<AccountBo> {
 				.withName("A-VR001")
 				.withPrecondition(account -> Objects.nonNull(account.getIban()))
 				.withAction(account -> {
-					if (!account.getIban().matches("^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$")) {
+					if (!account.getIban().matches(DomainConstants.IBAN_FIELD_PATTERN)) {
 						return Optional.of(
-							DomainExceptionsCatalog.IBAN_FIELD_EXCEPTION.doThrow("")
+							DomainExceptionsCatalog.IBAN_FIELD_EXCEPTION.doThrow()
 						);
 					}
 					return Optional.empty();

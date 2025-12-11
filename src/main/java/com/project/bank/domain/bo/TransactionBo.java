@@ -1,5 +1,6 @@
 package com.project.bank.domain.bo;
 
+import com.project.bank.domain.DomainConstants;
 import com.project.bank.domain.exceptions.DomainExceptionsCatalog;
 import com.project.bank.domain.model.TransactionType;
 import com.project.bank.domain.rules.Rule;
@@ -32,9 +33,9 @@ public class TransactionBo extends ValidateBo<TransactionBo> {
 				.withName("T-VR001")
 				.withPrecondition(transaction -> Objects.nonNull(transaction.getIbanSource()))
 				.withAction(transaction -> {
-					if (!transaction.getIbanSource().matches("^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$")) {
+					if (!transaction.getIbanSource().matches(DomainConstants.IBAN_FIELD_PATTERN)) {
 						return Optional.of(
-							DomainExceptionsCatalog.IBAN_FIELD_EXCEPTION.doThrow("SOURCE")
+							DomainExceptionsCatalog.IBAN_FIELD_EXCEPTION.doThrow(DomainConstants.IBAN_SOURCE_FIELD_NAME)
 						);
 					}
 					return Optional.empty();
@@ -56,9 +57,10 @@ public class TransactionBo extends ValidateBo<TransactionBo> {
 				.withName("T-VR003")
 				.withPrecondition(transaction -> Objects.nonNull(transaction.getIbanDestination()))
 				.withAction(transaction -> {
-					if (!transaction.getIbanDestination().matches("^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$")) {
+					if (!transaction.getIbanDestination().matches(DomainConstants.IBAN_FIELD_PATTERN)) {
 						return Optional.of(
-							DomainExceptionsCatalog.IBAN_FIELD_EXCEPTION.doThrow("DESTINATION")
+							DomainExceptionsCatalog.IBAN_FIELD_EXCEPTION.doThrow(
+								DomainConstants.IBAN_DESTINATION_FIELD_NAME)
 						);
 					}
 					return Optional.empty();
