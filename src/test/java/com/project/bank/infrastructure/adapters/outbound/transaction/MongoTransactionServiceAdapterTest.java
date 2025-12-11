@@ -16,6 +16,7 @@ import com.project.bank.infrastructure.adapters.InfrastructureMother;
 import com.project.bank.infrastructure.adapters.outbound.persistence.entities.TransactionEntity;
 import com.project.bank.infrastructure.adapters.outbound.persistence.repositories.TransactionRepository;
 import com.project.bank.infrastructure.exceptions.InfrastructureExceptionsCatalog;
+import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -31,6 +32,34 @@ class MongoTransactionServiceAdapterTest {
 
 	@InjectMocks
 	private MongoTransactionServiceAdapter mongoTransactionServiceAdapter;
+
+	@Test
+	void whenValidTransactionBoIbanSourceInputShouldReturnTransactionList() {
+		// Given
+		TransactionBo expectedTransactionBo = DomainMother.construct().transactionBoBuilder().build();
+		TransactionEntity transactionEntity = InfrastructureMother.construct().transactionEntityBuilder().build();
+		List<TransactionEntity> expectedTransactionEntityList = List.of(transactionEntity);
+
+		// When
+		when(transactionRepository.findByIbanSource(expectedTransactionBo.getIbanSource()))
+			.thenReturn(expectedTransactionEntityList);
+
+		List<TransactionBo> sut =
+			mongoTransactionServiceAdapter.getTransactionList(expectedTransactionBo.getIbanSource());
+
+		// Then
+		assertNotNull(sut);
+		assertEquals(expectedTransactionBo.getTransactionCode(), sut.getFirst().getTransactionCode());
+		assertEquals(expectedTransactionBo.getIbanSource(), sut.getFirst().getIbanSource());
+		assertEquals(expectedTransactionBo.getAmount(), sut.getFirst().getAmount());
+		assertEquals(expectedTransactionBo.getCurrency(), sut.getFirst().getCurrency());
+		assertEquals(expectedTransactionBo.getTransactionDate(), sut.getFirst().getTransactionDate());
+		assertEquals(expectedTransactionBo.getDescription(), sut.getFirst().getDescription());
+		assertEquals(expectedTransactionBo.getTransactionType(), sut.getFirst().getTransactionType());
+		assertEquals(expectedTransactionBo.getIbanDestination(), sut.getFirst().getIbanDestination());
+
+		verify(transactionRepository, times(1)).findByIbanSource(expectedTransactionBo.getIbanSource());
+	}
 
 	@Test
 	void whenValidTransactionBoInputAndTransactionCodeNotExistsInRepositoryShouldReturnCreatedTransaction() {
@@ -64,11 +93,11 @@ class MongoTransactionServiceAdapterTest {
 	void whenValidTransactionBoInputAndTransactionAlreadyExistsInRepositoryShouldReturnException() {
 		// Given
 		TransactionBo expectedTransactionBo = DomainMother.construct().transactionBoBuilder().build();
-		TransactionEntity TransactionEntity = InfrastructureMother.construct().transactionEntityBuilder().build();
+		TransactionEntity transactionEntity = InfrastructureMother.construct().transactionEntityBuilder().build();
 
 		// When
 		when(transactionRepository.findByTransactionCode(expectedTransactionBo.getTransactionCode()))
-			.thenReturn(Optional.of(TransactionEntity));
+			.thenReturn(Optional.of(transactionEntity));
 
 		BankException sut =
 			assertThrows(BankException.class,
