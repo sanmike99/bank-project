@@ -12,6 +12,7 @@ import static org.mockito.Mockito.when;
 import com.project.bank.application.ApplicationMother;
 import com.project.bank.application.usecases.CreateAccountTransactionUseCase.CreateAccountTransactionUseCaseInput;
 import com.project.bank.application.usecases.CreateAccountTransactionUseCase.CreateAccountTransactionUseCaseOutput;
+import com.project.bank.domain.DomainConstants;
 import com.project.bank.domain.DomainMother;
 import com.project.bank.domain.bo.AccountBo;
 import com.project.bank.domain.bo.TransactionBo;
@@ -154,12 +155,12 @@ class CreateAccountTransactionUseCaseTest {
 		when(accountServicePort.getAccount(currentAccountBo.getIban())).thenReturn(currentAccountBo);
 
 		BankException sut = assertThrows(BankException.class,
-			() -> createAccountTransactionUseCase.execute(input).join());
+			() -> createAccountTransactionUseCase.execute(input));
 
 		// Then
 		assertNotNull(sut);
 		assertEquals(DomainExceptionsCatalog.TRANSACTION_FUNDS_EXCEPTION.getCode(), sut.getCode());
-		assertEquals("Cannot complete transaction. Insufficient funds", sut.getMessage());
+		assertEquals("Cannot complete transaction. Insufficient funds.", sut.getMessage());
 
 		verify(accountServicePort, times(1)).getAccount(currentAccountBo.getIban());
 		verify(transactionServicePort, never()).createTransaction(any(TransactionBo.class));
@@ -182,7 +183,7 @@ class CreateAccountTransactionUseCaseTest {
 			InfrastructureExceptionsCatalog.TRANSACTION_ALREADY_EXISTS.doThrow());
 
 		BankException sut = assertThrows(BankException.class,
-			() -> createAccountTransactionUseCase.execute(input).join());
+			() -> createAccountTransactionUseCase.execute(input));
 
 		// Then
 		assertNotNull(sut);
@@ -210,7 +211,7 @@ class CreateAccountTransactionUseCaseTest {
 			InfrastructureExceptionsCatalog.ACCOUNT_NOT_FOUND.doThrow(expectedAccountBo.getIban()));
 
 		BankException sut = assertThrows(BankException.class,
-			() -> createAccountTransactionUseCase.execute(input).join());
+			() -> createAccountTransactionUseCase.execute(input));
 
 		// Then
 		assertNotNull(sut);
@@ -232,14 +233,14 @@ class CreateAccountTransactionUseCaseTest {
 
 		// When
 		BankException sut = assertThrows(BankException.class,
-			() -> createAccountTransactionUseCase.execute(input).join());
+			() -> createAccountTransactionUseCase.execute(input));
 		final List<BankException> exceptions = sut.getValidationExceptions(ValidationExceptions.class).getExceptions();
 
 		// Then
 		assertNotNull(sut);
 		assertEquals(1, exceptions.size());
 		assertEquals(DomainExceptionsCatalog.VALIDATION_FIELD_EXCEPTIONS.getCode(), sut.getCode());
-		assertEquals("The %s iban must have the correct pattern.".formatted("SOURCE"),
+		assertEquals("The %s field must have the correct pattern.".formatted(DomainConstants.IBAN_SOURCE_FIELD_NAME),
 			exceptions.getFirst().getMessage());
 
 		verify(accountServicePort, never()).getAccount(input.ibanSource());
@@ -257,14 +258,15 @@ class CreateAccountTransactionUseCaseTest {
 
 		// When
 		BankException sut = assertThrows(BankException.class,
-			() -> createAccountTransactionUseCase.execute(input).join());
+			() -> createAccountTransactionUseCase.execute(input));
 		final List<BankException> exceptions = sut.getValidationExceptions(ValidationExceptions.class).getExceptions();
 
 		// Then
 		assertNotNull(sut);
 		assertEquals(1, exceptions.size());
 		assertEquals(DomainExceptionsCatalog.VALIDATION_FIELD_EXCEPTIONS.getCode(), sut.getCode());
-		assertEquals("The %s iban must have the correct pattern.".formatted("DESTINATION"),
+		assertEquals(
+			"The %s field must have the correct pattern.".formatted(DomainConstants.IBAN_DESTINATION_FIELD_NAME),
 			exceptions.getFirst().getMessage());
 
 		verify(accountServicePort, never()).getAccount(input.ibanSource());
@@ -282,7 +284,7 @@ class CreateAccountTransactionUseCaseTest {
 
 		// When
 		BankException sut = assertThrows(BankException.class,
-			() -> createAccountTransactionUseCase.execute(input).join());
+			() -> createAccountTransactionUseCase.execute(input));
 		final List<BankException> exceptions = sut.getValidationExceptions(ValidationExceptions.class).getExceptions();
 
 		// Then

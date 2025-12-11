@@ -12,6 +12,7 @@ import static org.mockito.Mockito.when;
 import com.project.bank.application.ApplicationMother;
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseInput;
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseOutput;
+import com.project.bank.domain.DomainConstants;
 import com.project.bank.domain.DomainMother;
 import com.project.bank.domain.bo.AccountBo;
 import com.project.bank.domain.bo.UserBo;
@@ -87,7 +88,7 @@ class CreateUserAccountUseCaseTest {
 		when(accountServicePort.createAccount(any(AccountBo.class))).thenThrow(
 			InfrastructureExceptionsCatalog.ACCOUNT_ALREADY_EXISTS.doThrow(expectedAccountBo.getIban()));
 
-		BankException sut = assertThrows(BankException.class, () -> createUserAccountUseCase.execute(input).join());
+		BankException sut = assertThrows(BankException.class, () -> createUserAccountUseCase.execute(input));
 
 		// Then
 		assertNotNull(sut);
@@ -108,7 +109,7 @@ class CreateUserAccountUseCaseTest {
 				.build();
 
 		// When
-		BankException sut = assertThrows(BankException.class, () -> createUserAccountUseCase.execute(input).join());
+		BankException sut = assertThrows(BankException.class, () -> createUserAccountUseCase.execute(input));
 		final List<BankException> exceptions = sut.getValidationExceptions(ValidationExceptions.class).getExceptions();
 
 		// Then
@@ -131,14 +132,14 @@ class CreateUserAccountUseCaseTest {
 				.build();
 
 		// When
-		BankException sut = assertThrows(BankException.class, () -> createUserAccountUseCase.execute(input).join());
+		BankException sut = assertThrows(BankException.class, () -> createUserAccountUseCase.execute(input));
 		final List<BankException> exceptions = sut.getValidationExceptions(ValidationExceptions.class).getExceptions();
 
 		// Then
 		assertNotNull(sut);
 		assertEquals(1, exceptions.size());
 		assertEquals(DomainExceptionsCatalog.VALIDATION_FIELD_EXCEPTIONS.getCode(), sut.getCode());
-		assertEquals("The %s iban must have the correct pattern.".formatted(""),
+		assertEquals("The %s field must have the correct pattern.".formatted(DomainConstants.IBAN_FIELD_NAME),
 			exceptions.getFirst().getMessage());
 
 		verify(userServicePort, never()).createUser(any(UserBo.class));
@@ -154,7 +155,7 @@ class CreateUserAccountUseCaseTest {
 				.build();
 
 		// When
-		BankException sut = assertThrows(BankException.class, () -> createUserAccountUseCase.execute(input).join());
+		BankException sut = assertThrows(BankException.class, () -> createUserAccountUseCase.execute(input));
 		final List<BankException> exceptions = sut.getValidationExceptions(ValidationExceptions.class).getExceptions();
 
 		// Then
