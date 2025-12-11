@@ -58,7 +58,6 @@ class CreateUserAccountUseCaseTest {
 
 		// Then
 		assertNotNull(sut);
-		assertNotNull(sut);
 		assertEquals(expectedUserBo.getDni(), sut.dni());
 		assertEquals(expectedUserBo.getUsername(), sut.username());
 		assertEquals(expectedUserBo.getPassword(), sut.password());

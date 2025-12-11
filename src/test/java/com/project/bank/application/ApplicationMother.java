@@ -8,6 +8,8 @@ import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUser
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseInput.CreateUserAccountUseCaseInputBuilder;
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseOutput;
 import com.project.bank.application.usecases.CreateUserAccountUseCase.CreateUserAccountUseCaseOutput.CreateUserAccountUseCaseOutputBuilder;
+import com.project.bank.application.usecases.GetAccountTransactionUseCase.GetAccountTransactionUseCaseInput;
+import com.project.bank.application.usecases.GetAccountTransactionUseCase.GetAccountTransactionUseCaseInput.GetAccountTransactionUseCaseInputBuilder;
 import com.project.bank.application.usecases.GetAccountTransactionUseCase.GetAccountTransactionUseCaseOutput;
 import com.project.bank.application.usecases.GetAccountTransactionUseCase.GetAccountTransactionUseCaseOutput.GetAccountTransactionUseCaseOutputBuilder;
 import com.project.bank.domain.DomainMother;
@@ -70,6 +72,11 @@ public class ApplicationMother {
 			.withDescription(TransactionBoTestValues.TEST_DESCRIPTION)
 			.withTransactionType(TransactionBoTestValues.TEST_TRANSACTION_TYPE)
 			.withIbanDestination(TransactionBoTestValues.TEST_IBAN_DESTINATION);
+	}
+
+	public GetAccountTransactionUseCaseInputBuilder getAccountTransactionUseCaseInputBuilder() {
+
+		return GetAccountTransactionUseCaseInput.builder().withIban(AccountBoTestValues.TEST_IBAN);
 	}
 
 	public CreateAccountTransactionUseCaseOutputBuilder createAccountTransactionUseCaseOutputBuilder() {

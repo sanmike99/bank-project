@@ -248,6 +248,34 @@ class CreateAccountTransactionUseCaseTest {
 		verify(accountServicePort, never()).updateAccount(any(AccountBo.class));
 	}
 
+	@ParameterizedTest
+	@EnumSource(value = TransactionType.class, names = {"TRANSFER", "PAYMENT"})
+	void whenCreateAccountAndTransactionWithoutTransactionBoIbanDestinationInputShouldReturnException(
+		TransactionType transactionType) {
+		// Given
+		final CreateAccountTransactionUseCaseInput input =
+			ApplicationMother.construct().createAccountTransactionUseCaseInputBuilder()
+				.withTransactionType(transactionType)
+				.withIbanDestination(null)
+				.build();
+
+		// When
+		BankException sut = assertThrows(BankException.class,
+			() -> createAccountTransactionUseCase.execute(input));
+		final List<BankException> exceptions = sut.getValidationExceptions(ValidationExceptions.class).getExceptions();
+
+		// Then
+		assertNotNull(sut);
+		assertEquals(1, exceptions.size());
+		assertEquals(DomainExceptionsCatalog.VALIDATION_FIELD_EXCEPTIONS.getCode(), sut.getCode());
+		assertEquals("IBAN DESTINATION is required when TRANSFER or PAYMENT operation.",
+			exceptions.getFirst().getMessage());
+
+		verify(accountServicePort, never()).getAccount(input.ibanSource());
+		verify(transactionServicePort, never()).createTransaction(any(TransactionBo.class));
+		verify(accountServicePort, never()).updateAccount(any(AccountBo.class));
+	}
+
 	@Test
 	void whenCreateAccountAndTransactionGivenInvalidTransactionBoIbanDestinationInputShouldReturnException() {
 		// Given
