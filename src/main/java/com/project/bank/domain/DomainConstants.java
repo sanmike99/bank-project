@@ -4,8 +4,16 @@ public class DomainConstants {
 
 	private DomainConstants() {}
 
-	public static final String IBAN_SOURCE_FIELD_NAME = "SOURCE";
-	public static final String IBAN_DESTINATION_FIELD_NAME = "DESTINATION";
+
+	public static final String DNI_FIELD_NAME = "DNI";
+	public static final String IBAN_FIELD_NAME = "IBAN";
+	public static final String BALANCE_FIELD_NAME = "BALANCE";
+	public static final String TRANSACTION_CODE_FIELD_NAME = "TRANSACTION_CODE";
+	public static final String IBAN_SOURCE_FIELD_NAME = "IBAN_SOURCE";
+	public static final String AMOUNT_FIELD_NAME = "AMOUNT";
+	public static final String TRANSACTION_DATE_FIELD_NAME = "TRANSACTION_DATE";
+	public static final String TRANSACTION_TYPE_FIELD_NAME = "TRANSACTION_TYPE";
+	public static final String IBAN_DESTINATION_FIELD_NAME = "IBAN_DESTINATION";
 
 	public static final String MISSING_MANDATORY_FIELD = "MISSING_MANDATORY_FIELD";
 	public static final String INVALID_FIELD_FORMAT = "INVALID_FIELD_FORMAT";

@@ -11,7 +11,7 @@ public class DomainExceptionsCatalog {
 	public static final E DNI_FIELD_EXCEPTION = new E(DomainConstants.INVALID_FIELD_FORMAT,
 		"Dni incorrect format. Must have 8 digits and one letter.");
 	public static final E IBAN_FIELD_EXCEPTION = new E(DomainConstants.INVALID_FIELD_FORMAT,
-		"The %s iban must have the correct pattern.");
+		"The %s field must have the correct pattern.");
 	public static final E BALANCE_FIELD_EXCEPTION = new E(DomainConstants.INVALID_FIELD_FORMAT,
 		"Balance can't be negative.");
 	public static final E AMOUNT_FIELD_EXCEPTION = new E(DomainConstants.INVALID_FIELD_FORMAT,

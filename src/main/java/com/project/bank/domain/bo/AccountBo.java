@@ -31,7 +31,7 @@ public class AccountBo extends ValidateBo<AccountBo> {
 				.withAction(account -> {
 					if (!account.getIban().matches(DomainConstants.IBAN_FIELD_PATTERN)) {
 						return Optional.of(
-							DomainExceptionsCatalog.IBAN_FIELD_EXCEPTION.doThrow()
+							DomainExceptionsCatalog.IBAN_FIELD_EXCEPTION.doThrow(DomainConstants.IBAN_FIELD_NAME)
 						);
 					}
 					return Optional.empty();
