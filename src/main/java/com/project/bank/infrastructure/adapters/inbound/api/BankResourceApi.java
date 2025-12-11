@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
 public interface BankResourceApi {
@@ -22,15 +23,22 @@ public interface BankResourceApi {
 			@ApiResponse(responseCode = "201", description = "New **User Account** created successfully.", content = {
 				@Content(mediaType = "application/json", schema = @Schema(implementation = UserAccountDto.class))
 			}),
-			@ApiResponse(responseCode = "409", description = "Conflict on the state of the User Account.", content = {
-				@Content(mediaType = "application/json", schema = @Schema(implementation = BankErrorResponse.class))
-			}),
+			@ApiResponse(responseCode = "400", description = "The requested data of the **User Account** has "
+				+ "invalid or incompleted fields. The response will be a BankErrorResponse, "
+				+ "including a BankErrorInstance for each field that failed existence or validation.",
+				content = {
+					@Content(mediaType = "application/json", schema = @Schema(implementation = BankErrorResponse.class))
+				}),
+			@ApiResponse(responseCode = "409", description = "Conflict on the state of the **User Account**.",
+				content = {
+					@Content(mediaType = "application/json", schema = @Schema(implementation = BankErrorResponse.class))
+				})
 		}
 	)
 	UserAccountDto createUserAccount(
-		@Parameter(name = "newUserAccountDto",
-			description = "Receives the requested fields of a new **User Account**. This fields will be checked "
-				+ "for existence, if mandatory, and validation rules before persisted.") UserAccountDto newUserAccountDto);
+		@RequestBody(description = "Receives the requested fields of a new **User Account**. "
+			+ "This fields will be checked for existence, if mandatory, and validation rules before persisted.")
+		UserAccountDto newUserAccountDto);
 
 	@Operation(
 		operationId = "createAccountTransaction",
@@ -42,30 +50,44 @@ public interface BankResourceApi {
 			@ApiResponse(responseCode = "201", description = "New **Account Transaction** created successfully.",
 				content = {
 					@Content(mediaType = "application/json", schema = @Schema(implementation = UserAccountDto.class))
+				}),
+			@ApiResponse(responseCode = "400", description = "The requested data of the **Account Transaction** has "
+				+ "invalid or incompleted fields. The response will be a BankErrorResponse, "
+				+ "including a BankErrorInstance for each field that failed existence or validation.",
+				content = {
+					@Content(mediaType = "application/json", schema = @Schema(implementation = BankErrorResponse.class))
+				}),
+			@ApiResponse(responseCode = "404", description = "The provided source or destination iban "
+				+ "**Account Transaction** not exists in the repository.",
+				content = {
+					@Content(mediaType = "application/json", schema = @Schema(implementation = BankErrorResponse.class))
+				}),
+			@ApiResponse(responseCode = "409", description = "Conflict on the state of the **Account Transaction**.",
+				content = {
+					@Content(mediaType = "application/json", schema = @Schema(implementation = BankErrorResponse.class))
 				})
 		}
 	)
 	AccountTransactionDto createAccountTransaction(
-		@Parameter(name = "newAccountTransactionDto",
-			description = "Receives the requested fields of a new **Account Transaction**. This fields will be "
-				+ "checked for existence, if mandatory, and validation rules before persisted.")
+		@RequestBody(description = "Receives the requested fields of a new **Account Transaction**. "
+			+ "This fields will be checked for existence, if mandatory, and validation rules before persisted.")
 		AccountTransactionDto newAccountTransactionDto);
 
 	@Operation(
-		operationId = "getAccountTransaction",
-		summary = "Get teh Transactions from an Account  with the data requested",
-		description = "This endpoint is used to get a list of **Account Transactions** from "
-			+ "mandatory Iban field, which also has validations. By now, fields **Iban** must be not null and "
-			+ "accomplish the correct patter",
+		operationId = "getAccountTransactionList",
+		summary = "Get the Transaction List from an Account with the data requested",
+		description = "This endpoint is used to get a list of **Account Transaction List** from mandatory Iban field, "
+			+ "which also has validations. By now, fields **Iban** must be not null and accomplish the correct pattern",
 		responses = {
-			@ApiResponse(responseCode = "200", description = "Got **Account Transactions** successfully.",
+			@ApiResponse(responseCode = "200", description = "Got **Account Transaction List** successfully.",
 				content = {
 					@Content(mediaType = "application/json", schema = @Schema(implementation = AccountTransactionListDto.class))
 				}),
-			@ApiResponse(responseCode = "206", description = "Got partially the **Account Transactions**. There are "
-				+ "no transactions associated to the account yet",
+			@ApiResponse(responseCode = "400", description = "The requested data of the **Account Transaction List** "
+				+ "has invalid or incompleted fields. The response will be a BankErrorResponse, "
+				+ "including a BankErrorInstance for each field that failed existence or validation.",
 				content = {
-					@Content(mediaType = "application/json", schema = @Schema(implementation = AccountTransactionListDto.class))
+					@Content(mediaType = "application/json", schema = @Schema(implementation = BankErrorResponse.class))
 				}),
 			@ApiResponse(responseCode = "404", description = "The User Account not exists.", content = {
 				@Content(mediaType = "application/json", schema = @Schema(implementation = BankErrorResponse.class))
@@ -73,7 +95,7 @@ public interface BankResourceApi {
 		}
 	)
 	AccountTransactionListDto getAccountTransactionList(
-		@Parameter(name = "getAccountTransactionsFromIban",
+		@Parameter(name = "accountIban",
 			description = "Receives the requested Iban field of an existing **Account** in order to get this account "
 				+ "**Transactions**. This field will be checked for existence, if mandatory, and validation rules "
 				+ "before being searched in the repository.")
