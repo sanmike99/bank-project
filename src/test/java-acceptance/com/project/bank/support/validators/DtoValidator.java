@@ -11,6 +11,15 @@ import org.junit.jupiter.api.Assertions;
 
 public class DtoValidator {
 
+	private static final DtoValidator SINGLETON_INSTANCE = new DtoValidator();
+
+	private DtoValidator() {}
+
+	public static DtoValidator to() {
+
+		return SINGLETON_INSTANCE;
+	}
+
 	private void validateField(final Map<String, String> row, String fieldName, String fieldValue) {
 
 		if (Objects.nonNull(row.get(fieldName))) {

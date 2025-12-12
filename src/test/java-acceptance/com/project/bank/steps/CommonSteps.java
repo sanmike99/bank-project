@@ -1,6 +1,7 @@
 package com.project.bank.steps;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import com.project.bank.infrastructure.adapters.outbound.persistence.entities.AccountEntity;
 import com.project.bank.infrastructure.adapters.outbound.persistence.entities.UserEntity;
@@ -8,12 +9,13 @@ import com.project.bank.infrastructure.adapters.outbound.persistence.repositorie
 import com.project.bank.infrastructure.adapters.outbound.persistence.repositories.UserRepository;
 import com.project.bank.support.StepSupport;
 import com.project.bank.support.World;
-import io.cucumber.java.PendingException;
+import com.project.bank.support.validators.DtoValidator;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 
 public class CommonSteps extends StepSupport {
 
@@ -49,9 +51,10 @@ public class CommonSteps extends StepSupport {
 	}
 
 	@And("the response user account has the following contents:")
-	public void theResponseUserAccountHasTheFollowingContents() {
-		// Write code here that turns the phrase above into concrete actions
-		throw new PendingException();
+	public void theResponseUserAccountHasTheFollowingContents(final List<Map<String, String>> dataTable) {
+
+		assertNotNull(this.getWorld().getUserAccountDtoResponseEntity().getBody());
+		DtoValidator.to().validate(dataTable.getFirst(), this.getWorld().getUserAccountDtoResponseEntity().getBody());
 	}
 
 	private void saveDefaultUsers() {
