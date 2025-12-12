@@ -1,10 +1,17 @@
 package com.project.bank.steps;
 
+import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto;
 import com.project.bank.support.StepSupport;
 import com.project.bank.support.World;
 import com.project.bank.support.client.BankApiClient;
+import feign.FeignException;
+import io.cucumber.java.en.When;
 import jakarta.validation.constraints.NotNull;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ResponseEntity;
 
+@Slf4j
 public class ApiSteps extends StepSupport {
 
 	private final BankApiClient client;
@@ -13,5 +20,29 @@ public class ApiSteps extends StepSupport {
 
 		super(world);
 		this.client = client;
+	}
+
+	@When("the endpoint {string} is requested")
+	public void theEndpointIsRequested(final String endpointName) {
+
+		try {
+			switch (endpointName) {
+				case "createUserAccount" -> {
+					final ResponseEntity<UserAccountDto> response =
+						client.createUserAccount(this.getWorld().getUserAccountDtoRequest());
+
+					this.getWorld().setStatusCode(response.getStatusCode());
+					this.getWorld().setUserAccountDtoResponseEntity(response);
+				}
+				default -> throw new UnsupportedOperationException(
+					"Endpoint %s is not defined on step endpoints.".formatted(endpointName)
+				);
+			}
+		} catch (final FeignException feignException) {
+
+			log.info(feignException.toString());
+			this.getWorld().setStatusCode(HttpStatusCode.valueOf(feignException.status()));
+			this.getWorld().setBankErrorResponse(this.retrieveStandardError(feignException.contentUTF8()));
+		}
 	}
 }

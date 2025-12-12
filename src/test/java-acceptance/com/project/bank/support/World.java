@@ -21,8 +21,12 @@ public class World {
 	private BankErrorResponse bankErrorResponse;
 
 	// Application world fields
-	private String ibanAccount;
+	private UserAccountDto userAccountDtoRequest;
 	private ResponseEntity<UserAccountDto> userAccountDtoResponseEntity;
+
+	private AccountTransactionDto accountTransactionDtoRequest;
 	private ResponseEntity<AccountTransactionDto> accountTransactionDtoResponseEntity;
+	
+	private String ibanAccount;
 	private ResponseEntity<AccountTransactionListDto> accountTransactionListDtoResponseEntity;
 }
