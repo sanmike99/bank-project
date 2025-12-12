@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 @Component
 @FeignClient(name = "BankApi", qualifiers = "BankApi",
-	configuration = {ApiConfig.class})
+	url = "http://localhost:8080", configuration = {ApiConfig.class})
 public interface BankApiClient {
 
 	@PostMapping(value = "/v1/bank/accounts")
