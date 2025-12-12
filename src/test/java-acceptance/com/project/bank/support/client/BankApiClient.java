@@ -22,7 +22,7 @@ public interface BankApiClient {
 	);
 
 	@PostMapping(value = "/v1/bank/transactions")
-	ResponseEntity<AccountTransactionDto> createMerchant(
+	ResponseEntity<AccountTransactionDto> createAccountTransaction(
 		@RequestBody AccountTransactionDto newAccountTransactionDto
 	);
 

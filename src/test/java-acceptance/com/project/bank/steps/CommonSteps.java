@@ -3,10 +3,13 @@ package com.project.bank.steps;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+import com.project.bank.domain.model.TransactionType;
 import com.project.bank.infrastructure.adapters.inbound.dto.BankErrorResponse;
 import com.project.bank.infrastructure.adapters.outbound.persistence.entities.AccountEntity;
+import com.project.bank.infrastructure.adapters.outbound.persistence.entities.TransactionEntity;
 import com.project.bank.infrastructure.adapters.outbound.persistence.entities.UserEntity;
 import com.project.bank.infrastructure.adapters.outbound.persistence.repositories.AccountRepository;
+import com.project.bank.infrastructure.adapters.outbound.persistence.repositories.TransactionRepository;
 import com.project.bank.infrastructure.adapters.outbound.persistence.repositories.UserRepository;
 import com.project.bank.support.StepSupport;
 import com.project.bank.support.World;
@@ -15,6 +18,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Assertions;
@@ -23,13 +27,15 @@ public class CommonSteps extends StepSupport {
 
 	private final UserRepository userRepository;
 	private final AccountRepository accountRepository;
+	private final TransactionRepository transactionRepository;
 
 	public CommonSteps(final World world, final UserRepository userRepository,
-					   final AccountRepository accountRepository) {
+					   final AccountRepository accountRepository, final TransactionRepository transactionRepository) {
 
 		super(world);
 		this.userRepository = userRepository;
 		this.accountRepository = accountRepository;
+		this.transactionRepository = transactionRepository;
 	}
 
 	@Given("a clean user table with default values")
@@ -46,6 +52,13 @@ public class CommonSteps extends StepSupport {
 		this.saveDefaultAccounts();
 	}
 
+	@Given("a clean transaction table with default values")
+	public void aCleanTransactionTableWithDefaultValues() {
+
+		this.transactionRepository.deleteAll();
+		this.saveDefaultTransactions();
+	}
+
 	@Then("the result code is {string}")
 	public void theResultCodeIs(String statusCode) {
 
@@ -57,6 +70,14 @@ public class CommonSteps extends StepSupport {
 
 		assertNotNull(this.getWorld().getUserAccountDtoResponseEntity().getBody());
 		DtoValidator.to().validate(dataTable.getFirst(), this.getWorld().getUserAccountDtoResponseEntity().getBody());
+	}
+
+	@And("the response account transaction has the following contents:")
+	public void theResponseAccountTransactionHasTheFollowingContents(final List<Map<String, String>> dataTable) {
+
+		assertNotNull(this.getWorld().getAccountTransactionDtoResponseEntity().getBody());
+		DtoValidator.to().validate(dataTable.getFirst(),
+			this.getWorld().getAccountTransactionDtoResponseEntity().getBody());
 	}
 
 	@And("the response contains the following error:")
@@ -117,6 +138,35 @@ public class CommonSteps extends StepSupport {
 					.withHolderName("Alice Smith")
 					.withBalance(BigDecimal.valueOf(250.00))
 					.withCurrency("EUR")
+					.build()
+			)
+		);
+	}
+
+	private void saveDefaultTransactions() {
+
+		this.transactionRepository.saveAll(
+			List.of(
+				TransactionEntity.builder()
+					.withId("6931afb3d92da155bc9dc29d")
+					.withTransactionCode("TRF-20251204-0001")
+					.withIbanSource("ES9121000418450200051332")
+					.withAmount(BigDecimal.valueOf(250.75))
+					.withCurrency("EUR")
+					.withTransactionDate(Instant.parse("2025-12-04T15:37:00Z"))
+					.withDescription("Monthly payroll payment")
+					.withTransactionType(TransactionType.TRANSFER)
+					.withIbanDestination("ES7620770024003102575766")
+					.build(),
+				TransactionEntity.builder()
+					.withId("6932dfb8aeaf387d36dd6581")
+					.withTransactionCode("DEP-20251204-0002")
+					.withIbanSource("ES9121000418450200051332")
+					.withAmount(BigDecimal.valueOf(1000.00))
+					.withCurrency("EUR")
+					.withTransactionDate(Instant.parse("2025-12-04T15:40:00Z"))
+					.withDescription("Initial deposit into account")
+					.withTransactionType(TransactionType.DEPOSIT)
 					.build()
 			)
 		);

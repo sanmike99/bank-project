@@ -1,9 +1,13 @@
 package com.project.bank.support;
 
+import com.project.bank.domain.model.TransactionType;
+import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionDto;
+import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionDto.AccountTransactionDtoBuilder;
 import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto;
 import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto.UserAccountDtoBuilder;
 import com.project.bank.support.client.DataTableFieldSetup;
 import java.util.Map;
+import java.util.Optional;
 
 public class DataTableToModelConverter {
 
@@ -45,6 +49,18 @@ public class DataTableToModelConverter {
 		public static final String CURRENCY_FIELD_NAME = "currency";
 	}
 
+	public static class TransactionFieldNames {
+
+		public static final String TRANSACTION_CODE_FIELD_NAME = "transactionCode";
+		public static final String IBAN_SOURCE_FIELD_NAME = "ibanSource";
+		public static final String AMOUNT_FIELD_NAME = "amount";
+		public static final String CURRENCY_FIELD_NAME = "currency";
+		public static final String TRANSACTION_DATE_FIELD_NAME = "transactionDate";
+		public static final String DESCRIPTION_FIELD_NAME = "description";
+		public static final String TRANSACTION_TYPE_FIELD_NAME = "transactionType";
+		public static final String IBAN_DESTINATION_FIELD_NAME = "ibanDestination";
+	}
+
 	public UserAccountDto userAccountDtoFrom(final Map<String, String> row) {
 
 		final UserAccountDtoBuilder userAccountDtoBuilder = UserAccountDto.builder();
@@ -62,5 +78,35 @@ public class DataTableToModelConverter {
 		DataTableFieldSetup.of(row, AccountFieldNames.CURRENCY_FIELD_NAME, userAccountDtoBuilder::withCurrency);
 
 		return userAccountDtoBuilder.build();
+	}
+
+	public AccountTransactionDto accountTransactionDtoFrom(final Map<String, String> row) {
+
+		final AccountTransactionDtoBuilder accountTransactionDtoBuilder = AccountTransactionDto.builder();
+
+		DataTableFieldSetup.of(row,
+			TransactionFieldNames.TRANSACTION_CODE_FIELD_NAME, accountTransactionDtoBuilder::withTransactionCode);
+		DataTableFieldSetup.of(row,
+			TransactionFieldNames.IBAN_SOURCE_FIELD_NAME, accountTransactionDtoBuilder::withIbanSource);
+		DataTableFieldSetup.ofBigDecimal(row,
+			TransactionFieldNames.AMOUNT_FIELD_NAME, accountTransactionDtoBuilder::withAmount);
+		DataTableFieldSetup.of(row,
+			TransactionFieldNames.CURRENCY_FIELD_NAME, accountTransactionDtoBuilder::withCurrency);
+		DataTableFieldSetup.ofInstant(row,
+			TransactionFieldNames.TRANSACTION_DATE_FIELD_NAME, accountTransactionDtoBuilder::withTransactionDate);
+		DataTableFieldSetup.of(row,
+			TransactionFieldNames.DESCRIPTION_FIELD_NAME, accountTransactionDtoBuilder::withDescription);
+		DataTableFieldSetup.of(row,
+			TransactionFieldNames.TRANSACTION_TYPE_FIELD_NAME,
+			type -> accountTransactionDtoBuilder.withTransactionType(parseToTransactionType(type)));
+		DataTableFieldSetup.of(row,
+			TransactionFieldNames.IBAN_DESTINATION_FIELD_NAME, accountTransactionDtoBuilder::withIbanDestination);
+
+		return accountTransactionDtoBuilder.build();
+	}
+
+	private static TransactionType parseToTransactionType(String value) {
+
+		return Optional.ofNullable(value).map(TransactionType::fromValue).orElse(null);
 	}
 }

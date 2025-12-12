@@ -23,4 +23,13 @@ public class POSTSteps extends StepSupport {
 			.setUserAccountDtoRequest(DataTableToModelConverter.to().userAccountDtoFrom(dataTable.getFirst()));
 		log.info(this.getWorld().getUserAccountDtoRequest().toString());
 	}
+
+
+	@Given("an account transaction request with the following content:")
+	public void anAccountTransactionRequestWithTheFollowingContent(final List<Map<String, String>> dataTable) {
+
+		this.getWorld().setAccountTransactionDtoRequest(
+			DataTableToModelConverter.to().accountTransactionDtoFrom(dataTable.getFirst()));
+		log.info(this.getWorld().getAccountTransactionDtoRequest().toString());
+	}
 }

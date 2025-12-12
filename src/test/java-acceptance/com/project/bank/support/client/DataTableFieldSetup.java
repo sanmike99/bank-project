@@ -23,6 +23,13 @@ public class DataTableFieldSetup {
 		}
 	}
 
+	public static void ofInstant(final Map<String, String> row, String fieldName, Consumer<Instant> setter) {
+
+		if (Objects.nonNull(row.get(fieldName))) {
+			final Instant value = replaceTagsInstant(row.get(fieldName));
+			setter.accept(value);
+		}
+	}
 
 	public static void of(final Map<String, String> row, String fieldName, Consumer<String> setter) {
 
@@ -40,7 +47,7 @@ public class DataTableFieldSetup {
 
 	public static String replaceTags(final String fieldValue) {
 
-		if (fieldValue == null) {
+		if (Objects.isNull(fieldValue)) {
 			return null;
 		}
 
@@ -60,6 +67,19 @@ public class DataTableFieldSetup {
 		return switch (fieldValue.toLowerCase()) {
 			case "<null>" -> null;
 			default -> new BigDecimal(fieldValue);
+		};
+	}
+
+	public static Instant replaceTagsInstant(final String fieldValue) {
+
+		if (Objects.isNull(fieldValue)) {
+			return null;
+		}
+
+		return switch (fieldValue.toLowerCase()) {
+			case "<null>" -> null;
+			case "<now>" -> Instant.now();
+			default -> Instant.parse(fieldValue);
 		};
 	}
 }
