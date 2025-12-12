@@ -18,7 +18,7 @@ public class DataTableFieldSetup {
 	public static void ofBigDecimal(final Map<String, String> row, String fieldName, Consumer<BigDecimal> setter) {
 
 		if (Objects.nonNull(row.get(fieldName))) {
-			final BigDecimal value = new BigDecimal(row.get(fieldName));
+			final BigDecimal value = replaceTagsBigDecimal(row.get(fieldName));
 			setter.accept(value);
 		}
 	}
@@ -48,6 +48,18 @@ public class DataTableFieldSetup {
 			case "<null>" -> null;
 			case "<now>" -> Instant.now().toString();
 			default -> fieldValue;
+		};
+	}
+
+	public static BigDecimal replaceTagsBigDecimal(final String fieldValue) {
+
+		if (Objects.isNull(fieldValue)) {
+			return null;
+		}
+
+		return switch (fieldValue.toLowerCase()) {
+			case "<null>" -> null;
+			default -> new BigDecimal(fieldValue);
 		};
 	}
 }

@@ -42,6 +42,7 @@ public class ApiSteps extends StepSupport {
 
 			log.info(feignException.toString());
 			this.getWorld().setStatusCode(HttpStatusCode.valueOf(feignException.status()));
+			this.getWorld().setValidationExceptions(feignException.contentUTF8());
 			this.getWorld().setBankErrorResponse(this.retrieveStandardError(feignException.contentUTF8()));
 		}
 	}

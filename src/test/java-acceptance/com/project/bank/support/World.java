@@ -18,6 +18,7 @@ import org.springframework.stereotype.Component;
 public class World {
 
 	private HttpStatusCode statusCode;
+	private String validationExceptions;
 	private BankErrorResponse bankErrorResponse;
 
 	// Application world fields
@@ -26,7 +27,7 @@ public class World {
 
 	private AccountTransactionDto accountTransactionDtoRequest;
 	private ResponseEntity<AccountTransactionDto> accountTransactionDtoResponseEntity;
-	
+
 	private String ibanAccount;
 	private ResponseEntity<AccountTransactionListDto> accountTransactionListDtoResponseEntity;
 }

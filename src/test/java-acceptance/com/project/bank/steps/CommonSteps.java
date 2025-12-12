@@ -3,6 +3,7 @@ package com.project.bank.steps;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+import com.project.bank.infrastructure.adapters.inbound.dto.BankErrorResponse;
 import com.project.bank.infrastructure.adapters.outbound.persistence.entities.AccountEntity;
 import com.project.bank.infrastructure.adapters.outbound.persistence.entities.UserEntity;
 import com.project.bank.infrastructure.adapters.outbound.persistence.repositories.AccountRepository;
@@ -16,6 +17,7 @@ import io.cucumber.java.en.Then;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
+import org.junit.jupiter.api.Assertions;
 
 public class CommonSteps extends StepSupport {
 
@@ -57,6 +59,15 @@ public class CommonSteps extends StepSupport {
 		DtoValidator.to().validate(dataTable.getFirst(), this.getWorld().getUserAccountDtoResponseEntity().getBody());
 	}
 
+	@And("the response contains the following error:")
+	public void theResponseContainsTheFollowingError(List<Map<String, String>> dataTable) {
+
+		final BankErrorResponse error = this.retrieveStandardError(this.getWorld().getValidationExceptions());
+		Assertions.assertDoesNotThrow(
+			() -> DtoValidator.to().validate(dataTable.getFirst(), error.getErrors().getFirst())
+		);
+	}
+
 	private void saveDefaultUsers() {
 
 		this.userRepository.saveAll(
@@ -68,7 +79,7 @@ public class CommonSteps extends StepSupport {
 					.withPassword("hashedPassword123")
 					.withEmail("jdoe@example.com")
 					.withPhone("+34 600123456")
-					.withAddress("Mayor Street 10) Madrid")
+					.withAddress("Mayor Street 10, Madrid")
 					.withCountry("Spain")
 					.build(),
 				UserEntity.builder()
@@ -78,7 +89,7 @@ public class CommonSteps extends StepSupport {
 					.withPassword("hashedPassword456")
 					.withEmail("asmith@example.com")
 					.withPhone("+34 611987654")
-					.withAddress("Gran Vía Avenue 25) Barcelona")
+					.withAddress("Gran Vía Avenue 25, Barcelona")
 					.withCountry("España")
 					.build()
 			)

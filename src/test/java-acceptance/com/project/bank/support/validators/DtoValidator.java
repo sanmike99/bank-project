@@ -1,7 +1,9 @@
 package com.project.bank.support.validators;
 
+import com.project.bank.infrastructure.adapters.inbound.dto.BankErrorInstance;
 import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto;
 import com.project.bank.support.DataTableToModelConverter.AccountFieldNames;
+import com.project.bank.support.DataTableToModelConverter.BankErrorFieldNames;
 import com.project.bank.support.DataTableToModelConverter.UserFieldNames;
 import com.project.bank.support.client.DataTableFieldSetup;
 import java.math.BigDecimal;
@@ -53,5 +55,13 @@ public class DtoValidator {
 		validateField(row, AccountFieldNames.HOLDERNAME_FIELD_NAME, userAccountDtoResponse.getHolderName());
 		validateBigDecimalField(row, AccountFieldNames.BALANCE_FIELD_NAME, userAccountDtoResponse.getBalance());
 		validateField(row, AccountFieldNames.CURRENCY_FIELD_NAME, userAccountDtoResponse.getCurrency());
+	}
+
+	public void validate(final Map<String, String> row, final BankErrorInstance error) {
+
+		validateField(row, BankErrorFieldNames.CODE_FIELD_NAME, error.getCode());
+		validateField(row, BankErrorFieldNames.MESSAGE_FIELD_NAME, error.getMessage());
+		validateField(row, BankErrorFieldNames.FIELD_FIELD_NAME, error.getField());
+		validateField(row, BankErrorFieldNames.VALUE_FIELD_NAME, error.getValue());
 	}
 }
