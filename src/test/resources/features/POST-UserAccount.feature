@@ -62,7 +62,7 @@ Feature: Acceptance criteria for the createUserAccount endpoint
 			| 99887766D   | ES1234567890123456789008 | -12000  | Balance can't be negative.                               | <null> | <null> |
 
 	@Bank @POST @POST.04 @409
-	Scenario: [POST.03] Create a new User and create a new Account associated to the user when account already exists
+	Scenario: [POST.04] Create a new User and create a new Account associated to the user when account already exists
 		Given a user account request with the following content:
 			| dni       | username | password | email           | phone         | address                | country | iban                     | holderName | balance | currency |
 			| 99887766D | aperez   | Pwd$7890 | aperez@mail.com | +34 625550123 | 5th Avenue 100, Madrid | Spain   | ES9121000418450200051332 | Ana Perez  | 12000   | EUR      |

@@ -1,5 +1,5 @@
 @BANK
-Feature: Acceptance criteria for the createUserAccount endpoint
+Feature: Acceptance criteria for the createAccountTransaction endpoint
 
 	Background:
 		Given a clean account table with default values
@@ -90,3 +90,30 @@ Feature: Acceptance criteria for the createUserAccount endpoint
 			| TRF-20260101-0003 | ES9121000418450200051332 | 150000 | 2026-01-01T10:15:30Z | Rent transfer                | TRANSFER        | ES7620770024003102575766 |
 			| PAY-20260101-0004 | ES9121000418450200051332 | 150000 | 2026-01-01T10:15:30Z | Debt payment                 | PAYMENT         | ES7620770024003102575766 |
 			| WIT-20260101-0005 | ES9121000418450200051332 | 150000 | 2026-01-01T10:15:30Z | Withdrawing money for dinner | WITHDRAW        | <null>                   |
+
+	@Bank @POST @POST.05 @404
+	Scenario Outline: [POST.05] Create a new Transaction with no existing source or destination accounts
+		Given an account transaction request with the following content:
+			| transactionCode   | ibanSource   | amount | currency | transactionDate   | description   | transactionType   | ibanDestination   |
+			| <transactionCode> | <ibanSource> | 150    | EUR      | <transactionDate> | <description> | <transactionType> | <ibanDestination> |
+		When the endpoint "createAccountTransaction" is requested
+		Then the result code is "404 NOT_FOUND"
+		And the response contains the following error:
+			| code              | message                                               | field  | value  |
+			| ACCOUNT_NOT_FOUND | Account with IBAN ES1234567890123456789008 not found. | <null> | <null> |
+
+		Examples:
+			| transactionCode   | ibanSource               | transactionDate      | description                  | transactionType | ibanDestination          |
+			| WIT-20260101-0003 | ES1234567890123456789008 | 2026-01-01T10:15:30Z | Withdrawing money for dinner | WITHDRAW        | <null>                   |
+			| PAY-20260101-0004 | ES9121000418450200051332 | 2026-01-01T10:15:30Z | Debt payment                 | PAYMENT         | ES1234567890123456789008 |
+
+	@Bank @POST @POST.06 @409
+	Scenario: [POST.06]  Create a new Transaction associated to an existing source account when transaction already exists
+		Given an account transaction request with the following content:
+			| transactionCode   | ibanSource               | amount | currency | transactionDate      | description             | transactionType | ibanDestination          |
+			| TRF-20251204-0001 | ES9121000418450200051332 | 250.75 | EUR      | 2025-12-04T15:37:00Z | Monthly payroll payment | TRANSFER        | ES7620770024003102575766 |
+		When the endpoint "createAccountTransaction" is requested
+		Then the result code is "409 CONFLICT"
+		And the response contains the following error:
+			| code                       | message                          | field  | value  |
+			| TRANSACTION_ALREADY_EXISTS | Transaction code already exists. | <null> | <null> |
