@@ -5,12 +5,47 @@ This document describes the scenarios from each endpoint and the obtained result
 ## Table of Contents
 
 - [API Bank](#api-bank)
-    - [Table of Contents](#table-of-contents)
-    - [POST User Account](#post-user-account)
-    - [POST Account Transaction](#post-account-transaction)
-    - [GET Account Transaction List](#get-account-transaction-list)
+	- [Table of Contents](#table-of-contents)
+	- [POST User Account](#post-user-account)
+	- [POST Account Transaction](#post-account-transaction)
+	- [GET Account Transaction List](#get-account-transaction-list)
 
 ## Post User Account
+
+### 1. [POST.01.A] *Create a new User and create a new Account associated to the user when both not exists*
+
+Given a not existing User and a not existing Account with correct fields format must create a new User, create a new
+Account and return the data
+
+![POST.01.A](../images/POST-UA/POST.01.A.png)
+
+### 2. [POST.01.B] *Create a new User and create a new Account associated to the user when user already exists and account not exists*
+
+Given an existing User and a not existing Account with correct fields format must return the existing User data,
+create a new Account and return the data
+
+![POST.01.B](../images/POST-UA/POST.01.B.png)
+
+### 3. [POST.02] *Create a new User and create a new Account associated to the user with missing mandatory fields*
+
+Given an User and an Account data input with missing mandatory fields data must return a BankException with code and
+MISSING_MANDATORY_FIELD and message "Field %s cannot be empty."
+
+![POST.02](../images/POST-UA/POST.02.png)
+
+### 4. [POST.03] *Create a new User and create a new Account associated to the user with invalid fields*
+
+Given an User and an Account data input with invalid fields format must return a BankException with code and
+INVALID_FIELD_FORMAT and a specific message for each field
+
+![POST.03](../images/POST-UA/POST.03.png)
+
+### 5. [POST.04] * Create a new User and create a new Account associated to the user when account already exists*
+
+Given an User data input with an already existing account data must return a BankException with code and
+ACCOUNT_ALREADY_EXISTS and message "Account with IBAN %s already exists on database."
+
+![POST.04](../images/POST-UA/POST.04.png)
 
 ## Post Account Transaction
 
