@@ -90,7 +90,7 @@ public class DtoConverters {
 
 		return AccountTransactionListDto.builder()
 			.withIban(output.iban())
-			.withUserName(output.username())
+			.withUsername(output.username())
 			.withBalance(output.balance())
 			.withTransactions(
 				this.toAccountTransactionDtoList(output.transactions())

@@ -23,7 +23,7 @@ public class AccountTransactionListDto {
 	private String iban;
 
 	@Schema(name = "userName", description = "The user name account.", example = "USER123")
-	private String userName;
+	private String username;
 
 	@Schema(name = "balance", description = "The user account balance. Must be not null, not empty "
 		+ "and greater or equal than 0", example = "1000")

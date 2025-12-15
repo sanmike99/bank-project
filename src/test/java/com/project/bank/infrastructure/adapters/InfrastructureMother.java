@@ -99,7 +99,7 @@ public class InfrastructureMother {
 
 		return AccountTransactionListDto.builder()
 			.withIban(AccountBoTestValues.TEST_IBAN)
-			.withUserName(AccountBoTestValues.TEST_USERNAME)
+			.withUsername(AccountBoTestValues.TEST_USERNAME)
 			.withBalance(AccountBoTestValues.TEST_BALANCE)
 			.withTransactions(
 				List.of(this.accountTransactionDtoBuilder().build())

@@ -173,7 +173,7 @@ class BankResourceTest {
 			.andExpect(status().isOk())
 			.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
 			.andExpect(jsonPath("$.iban").value(expectedAccountTransactionListDto.getIban()))
-			.andExpect(jsonPath("$.userName").value(expectedAccountTransactionListDto.getUserName()))
+			.andExpect(jsonPath("$.userName").value(expectedAccountTransactionListDto.getUsername()))
 			.andExpect(jsonPath("$.balance").value(expectedAccountTransactionListDto.getBalance()))
 			.andExpect(jsonPath("$.transactions", hasSize(1)))
 			.andExpect(jsonPath("$.transactions[0].ibanSource").value(
