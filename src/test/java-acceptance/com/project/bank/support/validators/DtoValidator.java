@@ -1,6 +1,7 @@
 package com.project.bank.support.validators;
 
 import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionDto;
+import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionListDto;
 import com.project.bank.infrastructure.adapters.inbound.dto.BankErrorInstance;
 import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto;
 import com.project.bank.support.DataTableToModelConverter.AccountFieldNames;
@@ -84,6 +85,14 @@ public class DtoValidator {
 			TransactionFieldNames.TRANSACTION_TYPE_FIELD_NAME, accountTransactionDto.getTransactionType().getValue());
 		validateField(row, TransactionFieldNames.IBAN_DESTINATION_FIELD_NAME,
 			accountTransactionDto.getIbanDestination());
+	}
+
+	public void validate(final Map<String, String> row, final AccountTransactionListDto accountTransactionListDto) {
+
+		// Account fields
+		validateField(row, AccountFieldNames.IBAN_FIELD_NAME, accountTransactionListDto.getIban());
+		validateField(row, AccountFieldNames.USERNAME_FIELD_NAME, accountTransactionListDto.getUsername());
+		validateBigDecimalField(row, AccountFieldNames.BALANCE_FIELD_NAME, accountTransactionListDto.getBalance());
 	}
 
 	public void validate(final Map<String, String> row, final BankErrorInstance error) {

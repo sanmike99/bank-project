@@ -21,6 +21,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.IntStream;
 import org.junit.jupiter.api.Assertions;
 
 public class CommonSteps extends StepSupport {
@@ -78,6 +79,30 @@ public class CommonSteps extends StepSupport {
 		assertNotNull(this.getWorld().getAccountTransactionDtoResponseEntity().getBody());
 		DtoValidator.to().validate(dataTable.getFirst(),
 			this.getWorld().getAccountTransactionDtoResponseEntity().getBody());
+	}
+
+	@And("the response account transaction list has the following account contents:")
+	public void theResponseAccountTransactionListHasTheFollowingAccountContents(
+		final List<Map<String, String>> dataTable) {
+
+		assertNotNull(this.getWorld().getAccountTransactionListDtoResponseEntity().getBody());
+		DtoValidator.to().validate(dataTable.getFirst(),
+			this.getWorld().getAccountTransactionListDtoResponseEntity().getBody());
+	}
+
+	@And("the response account transaction list has the following transaction contents:")
+	public void theResponseAccountTransactionListHasTheFollowingTransactionContents(
+		final List<Map<String, String>> dataTable) {
+
+		assertNotNull(this.getWorld().getAccountTransactionListDtoResponseEntity().getBody());
+		assertNotNull(this.getWorld().getAccountTransactionListDtoResponseEntity().getBody().getTransactions());
+		assertEquals(this.getWorld().getAccountTransactionListDtoResponseEntity().getBody()
+			.getTransactions().size(), dataTable.size());
+
+		IntStream.range(0, dataTable.size()).forEach(i ->
+			DtoValidator.to().validate(dataTable.get(i),
+				this.getWorld().getAccountTransactionListDtoResponseEntity().getBody().getTransactions().get(i))
+		);
 	}
 
 	@And("the response contains the following error:")

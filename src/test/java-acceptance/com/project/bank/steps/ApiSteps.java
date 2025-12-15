@@ -1,6 +1,7 @@
 package com.project.bank.steps;
 
 import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionDto;
+import com.project.bank.infrastructure.adapters.inbound.dto.AccountTransactionListDto;
 import com.project.bank.infrastructure.adapters.inbound.dto.UserAccountDto;
 import com.project.bank.support.StepSupport;
 import com.project.bank.support.World;
@@ -41,6 +42,13 @@ public class ApiSteps extends StepSupport {
 
 					this.getWorld().setStatusCode(response.getStatusCode());
 					this.getWorld().setAccountTransactionDtoResponseEntity(response);
+				}
+				case "getAccountTransactionList" -> {
+					final ResponseEntity<AccountTransactionListDto> response =
+						client.getAccountTransactionList(this.getWorld().getIbanAccount());
+
+					this.getWorld().setStatusCode(response.getStatusCode());
+					this.getWorld().setAccountTransactionListDtoResponseEntity(response);
 				}
 				default -> throw new UnsupportedOperationException(
 					"Endpoint %s is not defined on step endpoints.".formatted(endpointName)
