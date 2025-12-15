@@ -39,7 +39,7 @@ Feature: Acceptance criteria for the getAccountTransactionList endpoint
 			| INVALID_FIELD_FORMAT | The IBAN field must have the correct pattern. | <null> | <null> |
 
 	@Bank @GET @GET.03 @404
-	Scenario: [GET.05]  Get a Transaction list with no existing account
+	Scenario: [GET.03]  Get a Transaction list with no existing account
 		Given an account from which to obtain a transaction list with value "ES1234567890123456789008"
 		When the endpoint "getAccountTransactionList" is requested
 		Then the result code is "404 NOT_FOUND"
