@@ -7,3 +7,10 @@ spring:
 
 server:
   port: 8080
+
+app:
+  security:
+    admin-user: admin
+    admin-pass: admin123
+    client-user: cliente
+    client-pass: cliente123

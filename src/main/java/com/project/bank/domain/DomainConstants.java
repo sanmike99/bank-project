@@ -20,4 +20,7 @@ public class DomainConstants {
 
 	public static final String IBAN_FIELD_PATTERN = "^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$";
 	public static final String DNI_FIELD_PATTERN = "\\d{8}[A-Z]$";
+
+	public static final String USER_SECURITY_FIELD_NAME = "USER";
+	public static final String ADMIN_SECURITY_FIELD_NAME = "ADMIN";
 }
